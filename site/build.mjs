@@ -70,6 +70,7 @@ function notices() {
     read("assets/karla-OFL.txt"),
     read("assets/dm-serif-display-OFL.txt"),
     read("src/ui/LICENSE.md"),
+    read("src/octicons-LICENSE.txt"),
   ]
   const deps = new Set(["tailwindcss"])
   for (const path of Object.keys(result.metafile.inputs)) {

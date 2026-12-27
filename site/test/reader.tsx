@@ -23,10 +23,24 @@ assert.equal(D.contextForms.r[2][2], "3.3")
 assert.equal(D.contextForms.ru[2][2], "3.2")
 assert.equal(D.contextForms.rn, undefined)
 const front = renderRoom("")
+function checkRepositoryLinks(view: string) {
+  const links = view.match(/<a [^>]*href="https:[/][/]github[.]com[/]imajes[^"]*"[^>]*>/g) ?? []
+  assert.equal(links.length, 2)
+  for (const link of links) {
+    assert(link.includes('href="https://github.com/imajes/fido-six"'))
+    assert(link.includes('rel="noreferrer"'))
+  }
+  assert(view.includes('class="repository-link"') && view.includes("View on GitHub"))
+}
+checkRepositoryLinks(front)
+assert(front.includes('data-theater="true"') && front.includes('aria-label="Exit theater mode"'))
+assert(!front.includes("imajes on GitHub"))
 assert(front.includes("Fido Six uses one fewer screen."))
 assert(front.includes('href="./fido-six.zip"'))
 assert(
-  front.includes("Suggest a change") && front.includes("OFL 1.1") && front.includes('href="https://github.com/imajes"'),
+  front.includes("Suggest a change") &&
+    front.includes("OFL 1.1") &&
+    front.includes('href="https://github.com/imajes/fido-six"'),
 )
 assert(front.includes('src="./fido-six-128.mp4"') && front.includes('poster="./fido-six-128.webp"'))
 assert(front.includes("Skip film") && front.includes('id="specimen"') && front.includes('href="#specimen"'))
@@ -44,6 +58,7 @@ const routes = [
 ]
 for (const url of routes) {
   const view = renderRoom(url)
+  checkRepositoryLinks(view)
   assert(view.includes("Compare with Tom Thumb"), url)
   assert(!/undefined|NaN/.test(view), url)
 }

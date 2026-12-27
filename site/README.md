@@ -35,6 +35,6 @@ The website build includes the checked-in [Pixlet ZIP](../dist/fido-six.zip). Af
 
 `npm test` type-checks the app and verifies 14 reading views and 35 rendered screens across both faces. It checks the 95 printable characters, the two forms of r, the film destinations and the layout fixtures. Tests include an example in which Tom Thumb uses fewer lines.
 
-For a browser check, let [the film](src/release-film.tsx) finish once and skip it on a second run. Try a sentence, inspect both r forms, then download the kit. The direct links should take you straight to their section. The page honors reduced motion and retains Replay.
+The first visit opens [the film](src/release-film.tsx) in theater mode. Use **Exit theater** or press Escape to see the byline without restarting the film. Skip or finish the film to see the three links again. Replay reopens the wide player. Try a sentence, inspect both r forms, then download the kit. The direct links should take you straight to their section. The page honors reduced motion and retains Replay.
 
-The build collects the licenses of bundled packages in `notices.txt`. Karla, DM Serif Display and the shadcn UI components also have their original license files in this directory.
+The header and footer link to [imajes/fido-six](https://github.com/imajes/fido-six) using the [Primer Octicons GitHub mark](src/octicons-LICENSE.txt). The build collects the licenses of bundled packages in `notices.txt`. Karla, DM Serif Display and the shadcn UI components also have their original license files in this directory.

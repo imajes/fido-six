@@ -97,3 +97,56 @@
     flex-wrap: wrap;
   }
 }
+
+.repository-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.repository-link svg {
+  flex: none;
+}
+.head .repository-link {
+  font-size: 16px;
+  min-height: 42px;
+}
+.colophon .repository-link svg {
+  width: 17px;
+  height: 17px;
+}
+.repository-link:is(:hover, :focus-visible) {
+  color: var(--green);
+}
+@media (max-width: 1000px) {
+  .head .repository-link span {
+    display: none;
+  }
+}
+@media (max-width: 770px) {
+  .head .line-head:has(.repository-link) {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0 20px;
+    padding-top: 10px;
+  }
+  .head .line-head:has(.repository-link) .release-nav {
+    position: static;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding: 0;
+    box-shadow: none;
+    border: 0;
+    width: 100%;
+    gap: 2px 12px;
+  }
+  .head .line-head:has(.repository-link) .release-nav a {
+    padding-block: 8px;
+    font-size: 15px;
+  }
+  .colophon:has(.repository-link) {
+    flex-wrap: wrap;
+  }
+}

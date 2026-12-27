@@ -1,5 +1,14 @@
-import { useEffect, useRef, useState } from "react"
-import { ArrowDownRight, ArrowUpRight, Download, Grid3X3, RotateCcw, SkipForward, Type } from "lucide-react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import {
+  ArrowDownRight,
+  Download,
+  Grid3X3,
+  PanelLeft,
+  RectangleHorizontal,
+  RotateCcw,
+  SkipForward,
+  Type,
+} from "lucide-react"
 import { DotWordmark } from "./elements"
 
 const film = "./fido-six-128.mp4"
@@ -50,10 +59,43 @@ export function FilmActions() {
 
 export function FilmIntro() {
   const [view, setView] = useState<View>(initialView)
+  const [wide, setWide] = useState(true)
+  const theater = view === "film" && wide
   const player = useRef<HTMLVideoElement>(null)
   const controls = useRef<HTMLElement>(null)
   const focusNext = useRef(false)
   const replay = useRef(false)
+  const reveal = useRef(false)
+
+  // When someone changes the size from below the film, keep the whole
+  // picture in view. Never pull a visitor back from another section.
+  useLayoutEffect(() => {
+    if (!reveal.current) return
+    reveal.current = false
+    const figure = controls.current
+    if (!figure) return
+    const { top, bottom } = figure.getBoundingClientRect()
+    if (top >= 0 && bottom <= window.innerHeight) return
+    if (bottom + window.scrollY <= window.innerHeight) window.scrollTo(0, 0)
+    else figure.scrollIntoView({ block: "nearest" })
+  }, [view, theater])
+
+  function changeSize(wide: boolean) {
+    reveal.current = true
+    setWide(wide)
+  }
+
+  useEffect(() => {
+    if (!theater) return
+    const leave = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented || document.fullscreenElement) return
+      const frame = controls.current?.getBoundingClientRect()
+      if (frame && frame.bottom > 0 && frame.top < window.innerHeight) changeSize(false)
+    }
+    window.addEventListener("keydown", leave)
+    return () => window.removeEventListener("keydown", leave)
+  }, [theater])
+
   function finish(next: View) {
     const active = document.activeElement
     focusNext.current = !!active && !!controls.current?.contains(active)
@@ -108,7 +150,7 @@ export function FilmIntro() {
     }
   }, [view])
   return (
-    <section className="wrap film-intro" aria-label="Fido Six introduction">
+    <section className="wrap film-intro" data-theater={theater || undefined} aria-label="Fido Six introduction">
       <div className="film-byline">
         <div className="kicker">
           <i className="mark-dot" />A bitmap typeface for Pixlet
@@ -117,9 +159,7 @@ export function FilmIntro() {
           <DotWordmark />
         </h1>
         <p>I wanted to finish a sentence before it scrolled off my Tidbyt.</p>
-        <a className="film-author" href="https://github.com/imajes" rel="noreferrer">
-          imajes on GitHub <ArrowUpRight size={17} aria-hidden="true" />
-        </a>
+        <span className="film-author">By imajes</span>
       </div>
       <figure className="film-player" ref={controls} aria-label="How I made Fido Six">
         <div className="film-stage">
@@ -165,20 +205,38 @@ export function FilmIntro() {
             )}
           </span>
           {view === "film" ? (
-            <button
-              type="button"
-              onClick={() => {
-                player.current?.pause()
-                finish("links")
-              }}
-            >
-              Skip film <SkipForward size={16} aria-hidden="true" />
-            </button>
+            <div className="film-controls">
+              <button
+                type="button"
+                className="film-size"
+                aria-label={theater ? "Exit theater mode" : "Theater mode"}
+                title={theater ? "Exit theater mode (Esc)" : "Theater mode"}
+                onClick={() => changeSize(!theater)}
+              >
+                {theater ? (
+                  <PanelLeft size={17} aria-hidden="true" />
+                ) : (
+                  <RectangleHorizontal size={17} aria-hidden="true" />
+                )}
+                <span>{theater ? "Exit theater" : "Theater mode"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  reveal.current = true
+                  player.current?.pause()
+                  finish("links")
+                }}
+              >
+                Skip film <SkipForward size={16} aria-hidden="true" />
+              </button>
+            </div>
           ) : (
             <button
               type="button"
               onClick={() => {
                 replay.current = true
+                changeSize(true)
                 setView("film")
               }}
             >

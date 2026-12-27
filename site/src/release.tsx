@@ -160,11 +160,7 @@ export function ReleaseHome() {
           </div>
           <p className="micro">A standalone .star app, editable source and 1-bit and 2-bit BDF files.</p>
           <p className="micro">
-            Fido Six by{" "}
-            <a href="https://github.com/imajes" rel="noreferrer">
-              imajes
-            </a>{" "}
-            · <a href="./notices.txt">OFL 1.1 font and MIT Pixlet code</a>
+            Fido Six by imajes · <a href="./notices.txt">OFL 1.1 font and MIT Pixlet code</a>
           </p>
           <Suggestion />
         </div>

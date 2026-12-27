@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client"
 import { Appearance, Wordmark } from "./elements"
 import { D } from "./type"
 import { ReleaseHome } from "./release"
+import { RepositoryLink } from "./repository-link"
 import { Story, Messages, Night } from "./flow"
 
 export function ReaderRoom({ path }: { path: string }) {
@@ -26,6 +27,7 @@ export function ReaderRoom({ path }: { path: string }) {
             </a>
             <a href="#pixlet">Get the font</a>
           </nav>
+          <RepositoryLink />
           <Appearance />
         </div>
       </header>
@@ -65,9 +67,7 @@ export function ReaderRoom({ path }: { path: string }) {
       <footer>
         <div className="wrap colophon">
           <span>Fido Six · Drawn for 64 × 32 displays</span>
-          <a href="https://github.com/imajes" rel="noreferrer">
-            imajes on GitHub
-          </a>
+          <RepositoryLink label="View on GitHub" />
           <a href="./notices.txt">Credits &amp; licenses</a>
         </div>
       </footer>

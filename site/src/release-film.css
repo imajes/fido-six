@@ -35,7 +35,6 @@
   font-size: 16px;
   font-weight: 560;
 }
-.film-author:hover,
 .film-player figcaption a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -197,5 +196,59 @@
   .film-player figcaption,
   .film-player figcaption button {
     font-size: 13px;
+  }
+}
+
+/* Leave space for the masthead and the film controls, even on a laptop. */
+.film-intro[data-theater] {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding-block: clamp(14px, 2.4svh, 26px) 14px;
+}
+.film-intro[data-theater] .film-byline {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+}
+.film-intro[data-theater] .film-player {
+  width: min(100%, max(65%, calc((100svh - 171px) * 16 / 9)));
+  justify-self: center;
+}
+.film-intro[data-theater] .film-stage {
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 12px 36px #0002;
+}
+.film-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 28px);
+}
+.film-player figcaption .film-size {
+  color: var(--copy);
+  font-weight: 500;
+}
+.film-player figcaption .film-size:hover {
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .film-intro[data-theater] .film-player {
+    width: 100%;
+  }
+}
+@media (max-width: 670px) {
+  .film-controls .film-size span {
+    display: none;
+  }
+  .film-player figcaption .film-size {
+    padding: 10px 5px;
+  }
+  .film-controls {
+    gap: 7px;
   }
 }
