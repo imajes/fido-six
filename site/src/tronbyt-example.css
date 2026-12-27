@@ -1,0 +1,55 @@
+.tronbyt-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+  margin-block: 1.35rem 1rem;
+}
+.tronbyt-label,
+.tronbyt-actions,
+.tronbyt-screens {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.tronbyt-label {
+  justify-content: space-between;
+}
+.tronbyt-label label {
+  font-weight: 600;
+}
+.tronbyt-label span,
+.tronbyt-help {
+  font-size: 0.975rem;
+  color: var(--muted);
+}
+.tronbyt-label span,
+.tronbyt-screens {
+  font-variant-numeric: tabular-nums;
+}
+.tronbyt-field [data-slot="textarea"] {
+  min-height: calc(4.35em + 1rem + 2px);
+  background: var(--field);
+  color: var(--ink);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+.tronbyt-field [aria-invalid="true"] {
+  border-color: var(--clay);
+}
+.tronbyt-help [role="alert"] {
+  color: var(--clay);
+}
+.tronbyt-actions {
+  flex-wrap: wrap;
+}
+.tronbyt-actions [data-slot="button"] {
+  font-size: 1rem;
+}
+.tronbyt-screens {
+  justify-content: center;
+  min-height: 2.5rem;
+  gap: 1rem;
+  color: var(--copy);
+  font-size: 1rem;
+}

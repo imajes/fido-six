@@ -5,6 +5,39 @@ import { Switch } from "./ui/switch"
 import { D, Grid, dark, inactive } from "./type"
 import profile from "./profile.json"
 
+// The film's walnut at 12 px per LED. Make the grain once, skipping the
+// area hidden by the screen. It never enters the display's pixel buffer.
+let walnutGrain = ""
+function walnutTexture() {
+  if (walnutGrain) return walnutGrain
+  const tile = document.createElement("canvas")
+  const w = (tile.width = 820)
+  const h = (tile.height = 436)
+  const ctx = tile.getContext("2d")
+  if (!ctx) return "none"
+  const grain = ctx.createImageData(w, h)
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (x >= 26 && x < w - 26 && y >= 26 && y < h - 26) continue
+      const v = y + 0.96 * Math.sin(x * 0.031 + y * 0.11) + 0.98 * Math.sin(x * 0.0089 + y * 0.021)
+      const d =
+        9 * Math.sin(0.87 * v + Math.sin(x * 0.014)) +
+        6 * Math.cos(v * 2.41) +
+        3 * Math.sin(v * 5.1) +
+        2.3 * Math.cos(x * 1.081 + y * 1.19)
+      const light = 0.62 + 0.29 * (1 - y / h) + 0.2 * Math.cos((2 * x) / w + 0.17)
+      const i = (y * w + x) * 4
+      grain.data[i] = (122 + d) * light
+      grain.data[i + 1] = (82 + d * 0.8) * light
+      grain.data[i + 2] = (54 + d * 0.72) * light
+      grain.data[i + 3] = 255
+    }
+  }
+  ctx.putImageData(grain, 0, 0)
+  walnutGrain = `url("${tile.toDataURL("image/webp", 0.95)}")`
+  return walnutGrain
+}
+
 // Neutral, radially averaged spots at 0.05-pitch intervals. Only the
 // reading room applies this camera model. The grid still supplies every origin.
 function spotTile(diameter: number, stops: number[]) {
@@ -42,8 +75,13 @@ export function Matrix({
   night?: boolean
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  const frame = useRef<HTMLSpanElement>(null)
   const { cols, rows, cells } = grid
+  const panel = cols === 64 && rows === 32
   const s = night ? 32 : cols > 34 ? 20 : 32
+  useLayoutEffect(() => {
+    if (panel) frame.current?.style.setProperty("--walnut-grain", walnutTexture())
+  }, [panel])
   useLayoutEffect(() => {
     const c = ref.current,
       ctx = c?.getContext("2d")
@@ -87,7 +125,7 @@ export function Matrix({
       }
     }
   }, [grid, cut, off, back, glow, night, s])
-  return (
+  const canvas = (
     <canvas
       className={"matrix " + className}
       width={cols * s}
@@ -99,6 +137,14 @@ export function Matrix({
     >
       {label}
     </canvas>
+  )
+  if (!panel) return canvas
+  return (
+    <span className="display-bezel">
+      <span className="display-case" ref={frame} style={{ color: night ? "#070B0D" : back }}>
+        {canvas}
+      </span>
+    </span>
   )
 }
 
@@ -230,7 +276,6 @@ export function TextLink({ href, children, external = false }) {
     </a>
   )
 }
-export const Id = ({ children }) => <span className="id">#{children}</span>
 export function Tag({ face }) {
   return (
     <span className="face-tag">

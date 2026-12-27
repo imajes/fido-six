@@ -783,56 +783,74 @@
       ]
     ]
   },
-  "I'll turn off the light in a minute.": {
+  "The porch light is still on. I'll switch it off.": {
     "I": [
       [
         [
-          9,
-          "I'll turn off the",
+          6,
+          "The porch light",
           [],
           [
-            3,
-            3,
-            3
+            2,
+            2
           ],
-          61
+          52
         ],
         [
-          16,
-          "light in a minute.",
+          13,
+          "is still on.",
+          [],
+          [
+            2,
+            2
+          ],
+          35
+        ],
+        [
+          20,
+          "I'll switch it off.",
           [],
           [
             2,
             2,
             2
           ],
-          58
+          60
         ]
       ]
     ],
     "TT": [
       [
         [
-          9,
-          "I'll turn off the",
+          6,
+          "The porch light",
           [],
           [
-            3,
             3,
             3
           ],
-          65
+          58
         ],
         [
-          16,
-          "light in a minute.",
+          13,
+          "is still on. I'll",
+          [],
+          [
+            3,
+            3,
+            2
+          ],
+          64
+        ],
+        [
+          20,
+          "switch it off.",
           [],
           [
             1,
-            2,
             2
           ],
-          65
+          51
         ]
       ]
     ]
@@ -891,41 +909,31 @@
       ]
     ]
   },
-  "I'll be home in ten minutes. Leave a light on for me.": {
+  "I'll be home in ten. Leave a light on.": {
     "I": [
       [
         [
-          6,
-          "I'll be home in ten",
+          9,
+          "I'll be home in ten.",
           [],
           [
+            1,
             2,
-            3,
             2,
             2
           ],
           65
         ],
         [
-          13,
-          "minutes. Leave",
-          [],
-          [
-            2
-          ],
-          52
-        ],
-        [
-          20,
-          "a light on for me.",
+          16,
+          "Leave a light on.",
           [],
           [
             2,
             2,
-            2,
             2
           ],
-          60
+          56
         ]
       ]
     ],
@@ -933,36 +941,33 @@
       [
         [
           6,
-          "I'll be home in ten",
+          "I'll be home",
           [],
           [
-            1,
-            2,
-            1,
-            1
+            3,
+            3
           ],
-          65
+          46
         ],
         [
           13,
-          "minutes. Leave",
+          "in ten. Leave",
           [],
           [
-            2
+            1,
+            1
           ],
-          54
+          46
         ],
         [
           20,
-          "a light on for me.",
+          "a light on.",
           [],
           [
             2,
-            2,
-            2,
             2
           ],
-          64
+          40
         ]
       ]
     ]
@@ -972,33 +977,32 @@
       [
         [
           6,
-          "I left my book",
+          "I left my book on",
           [],
           [
             1,
-            2,
-            2
+            3,
+            3,
+            3
           ],
-          49
+          62
         ],
         [
           13,
-          "on the train",
+          "the train this",
           [],
           [
             2,
             2
           ],
-          40
+          45
         ],
         [
           20,
-          "this morning.",
+          "morning.",
           [],
-          [
-            2
-          ],
-          45
+          [],
+          30
         ]
       ]
     ],
@@ -1006,33 +1010,32 @@
       [
         [
           6,
-          "I left my book",
+          "I left my book on",
           [],
           [
             1,
-            2,
-            2
+            3,
+            3,
+            3
           ],
-          49
+          62
         ],
         [
           13,
-          "on the train",
+          "the train this",
           [],
           [
             2,
             2
           ],
-          44
+          52
         ],
         [
           20,
-          "this morning.",
+          "morning.",
           [],
-          [
-            2
-          ],
-          50
+          [],
+          32
         ]
       ]
     ]
@@ -1254,11 +1257,11 @@
       ]
     ]
   },
-  "You left your umbrella here last night. I'll bring it to work tomorrow if it stops raining.": {
+  "You left your umbrella here. I'll bring it to work if it stops raining.": {
     "I": [
       [
         [
-          0,
+          2,
           "You left your",
           [],
           [
@@ -1268,38 +1271,28 @@
           48
         ],
         [
-          7,
-          "umbrella here last",
+          9,
+          "umbrella here.",
+          [],
+          [
+            3
+          ],
+          54
+        ],
+        [
+          16,
+          "I'll bring it to work",
           [],
           [
             1,
-            1
+            1,
+            1,
+            2
           ],
           65
         ],
         [
-          13,
-          "night. I'll bring it",
-          [],
-          [
-            3,
-            3,
-            3
-          ],
-          64
-        ],
-        [
-          20,
-          "to work tomorrow",
-          [],
-          [
-            3,
-            3
-          ],
-          64
-        ],
-        [
-          26,
+          23,
           "if it stops raining.",
           [],
           [
@@ -1314,7 +1307,7 @@
     "TT": [
       [
         [
-          6,
+          10,
           "You left your",
           [],
           [
@@ -1324,22 +1317,13 @@
           48
         ],
         [
-          13,
-          "umbrella here",
+          17,
+          "umbrella here.",
           [],
           [
-            2
+            3
           ],
-          50
-        ],
-        [
-          20,
-          "last night.",
-          [],
-          [
-            2
-          ],
-          42
+          55
         ]
       ],
       [
@@ -1350,29 +1334,27 @@
           [
             3,
             2,
-            3
+            2
           ],
-          60
+          59
         ],
         [
           13,
-          "work tomorrow if",
+          "work if it stops",
           [],
           [
             2,
-            2
+            2,
+            3
           ],
-          60
+          59
         ],
         [
           20,
-          "it stops raining.",
+          "raining.",
           [],
-          [
-            2,
-            2
-          ],
-          64
+          [],
+          32
         ]
       ]
     ]

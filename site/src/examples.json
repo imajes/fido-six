@@ -22,15 +22,15 @@
     }
   ],
   "messages": [
-    "I'll turn off the light in a minute.",
+    "The porch light is still on. I'll switch it off.",
     "Flight 109 lands at gate G9 at 20:08",
-    "I'll be home in ten minutes. Leave a light on for me.",
+    "I'll be home in ten. Leave a light on.",
     "I left my book on the train this morning.",
     "Temp -0.1 F at 20:08",
     "Wednesday morning will be warm.",
     "The late train stops at Cedar and Lake",
     "Your next meeting begins in 5 minutes",
-    "You left your umbrella here last night. I'll bring it to work tomorrow if it stops raining."
+    "You left your umbrella here. I'll bring it to work if it stops raining."
   ],
   "names": {
     "I": "Fido Six",

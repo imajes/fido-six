@@ -3,6 +3,12 @@
 @import "./release-film.css";
 @import "./reader-specimen.css";
 @import "./suggestion.css";
+@import "./gate-detail.css";
+@import "./word-detail.css";
+@import "./bezel.css";
+@import "./download.css";
+@import "./about.css";
+@import "./tronbyt-example.css";
 @source "./ui/**/*.{tsx,ts}";
 
 @font-face {
@@ -1152,45 +1158,6 @@ summary:hover {
   .read-options button,
   .quiet-action {
     font-size: 14px;
-  }
-}
-.kit > div:last-child {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-.kit {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(34px, 6vw, 96px);
-  align-items: start;
-}
-.kit > div {
-  min-width: 0;
-}
-.kit {
-  margin-top: 45px;
-  padding-top: 34px;
-  border-top: 1px solid var(--line);
-  align-items: center;
-}
-.kit > div:last-child {
-  align-items: flex-start;
-  flex-direction: column;
-}
-.kit h2 {
-  font-size: clamp(32px, 3vw, 46px);
-  margin-top: 0;
-}
-@media (max-width: 980px) {
-  .kit {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 600px) {
-  .kit {
-    margin-top: 25px;
   }
 }
 .read-switch {

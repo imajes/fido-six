@@ -337,6 +337,97 @@ def contextual_placement_grid(page, letters, height = 32):
                 paint_points(grid, points, 0)
     return grid
 
+def _word_char(char):
+    return char == "_" or char.isalnum()
+
+def _ends_thought(text):
+    for title in ("Dr.", "Mr.", "Mrs.", "Ms.", "St.", "Prof."):
+        if text.endswith(title) and (len(text) == len(title) or not _word_char(text[-len(title) - 1])):
+            return False
+    return text.rstrip("\"')")[-1:] in (".", "!", "?")
+
+def _starts_word(text, word):
+    return text.startswith(word) and (len(text) == len(word) or not _word_char(text[len(word)]))
+
+def _time_or_place(text):
+    if text.startswith("at ") and len(text) > 3:
+        return text[3].isupper() or text[3].isdigit() or _starts_word(text[3:], "gate")
+    if text.startswith("begins ") or text.startswith("starts "):
+        text = text[7:]
+    words = text.split(" ", 2)
+    if len(words) != 3 or words[0] != "in" or not words[1].isdigit():
+        return False
+    return any([_starts_word(words[2], unit) for unit in ("min", "mins", "minute", "minutes", "hour", "hours")])
+
+def _line_gaps(page, short):
+    # On a short notice, let a complete sentence or a closing time stand apart.
+    if len(page) == 4 or not short:
+        return [1 if len(page) == 4 else 2] * (len(page) - 1)
+    lines = [row[0] for _, row in page]
+    stops = [_ends_thought(text) for text in lines[:-1]]
+    gaps = [2] * len(stops)
+    for i in range(len(stops)):
+        if " " not in lines[i] or " " not in lines[i + 1]:
+            continue
+        if stops[i]:
+            gaps[i] = 6
+        elif not any(stops) and i == len(stops) - 1 and _time_or_place(lines[i + 1]):
+            gaps[i] = 4
+    return gaps
+
+def _space_lines(page, grid, targets):
+    # Measure real ink including dim dots and lowered tails. Keep existing gaps.
+    spans = []
+    for i in range(len(page)):
+        top = page[i][0]
+        end = page[i + 1][0] if i + 1 < len(page) else 32
+        if top < 0 or end > 32 or top >= end:
+            return None
+        ink = [y for y in range(top, end) if any(grid[y])]
+        if not ink:
+            return None
+        spans.append((ink[0], ink[-1]))
+    outer = spans[0][0] + 31 - spans[-1][1]
+    # If two sentence breaks would overflow, shorten both pauses equally.
+    for limit in (6, 4):
+        offsets = [0]
+        for i in range(len(targets)):
+            gap = spans[i + 1][0] - spans[i][1] - 1
+            offsets.append(offsets[-1] + max(0, min(limit, targets[i]) - gap))
+        if offsets[-1] <= outer:
+            break
+    needed = offsets[-1]
+    shift = (outer - needed) // 2 - spans[0][0]
+    if needed > outer or (not needed and not shift):
+        return None
+    return [(page[i][0] + shift + offsets[i], page[i][1]) for i in range(len(page))]
+
+def spaced_panel_grid(pages, index):
+    page = pages[index]
+    grid = contextual_placement_grid(page, DESCENDERS)
+    if len(page) < 2 or len(page) > 4:
+        return grid
+    targets = _line_gaps(page, len(pages) == 1)
+    # Check once more if the new space lets a descender drop by one row.
+    for _ in range(2):
+        page = _space_lines(page, grid, targets)
+        if not page:
+            break
+        grid = contextual_placement_grid(page, DESCENDERS)
+    return grid
+
+def fido_text(text, screen = 1):
+    if not text.strip() or len(text) > 200 or any([text[i] not in FACE for i in range(len(text))]):
+        fail("Use 1 to 200 printable ASCII characters.")
+    pages = active_paragraph(text, 64)
+    if not pages:
+        fail("Text does not fit the 64-column layout.")
+    number = int(screen)
+    if number < 1 or number > len(pages):
+        fail("Choose a screen from 1 to %d." % len(pages))
+    grid = spaced_panel_grid(pages, number - 1)
+    return panel(grid, ["#000000", "#555555", "#aaaaaa", "#ffffff"])
+
 def get_schema():
     return schema.Schema(version = "1", fields = [
         schema.Text(id = "message", name = "Text", icon = "gear", default = TEXT,
@@ -346,14 +437,7 @@ def get_schema():
     ])
 
 def main(config):
-    text = config.get("message", TEXT)
-    if not text.strip() or len(text) > 200 or any([text[i] not in FACE for i in range(len(text))]):
-        fail("Use 1 to 200 printable ASCII characters.")
-    pages = active_paragraph(text, 64)
-    if not pages:
-        fail("Text does not fit the 64-column layout.")
-    number = int(config.get("screen", "1"))
-    if number < 1 or number > len(pages):
-        fail("Choose a screen from 1 to %d." % len(pages))
-    grid = contextual_placement_grid(pages[number - 1], DESCENDERS)
-    return render.Root(child = panel(grid, ["#000000", "#555555", "#aaaaaa", "#ffffff"]))
+    return render.Root(child = fido_text(
+        config.get("message", TEXT),
+        config.get("screen", "1"),
+    ))

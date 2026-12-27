@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react"
-import { D, rendered, white } from "./type"
+import { D } from "./type"
 import { Panel } from "./panel"
-import { FilmIntro } from "./release-film"
-import { ReaderSpecimen } from "./reader-specimen"
-import { Id, Matrix, MenuRow, Toggle } from "./elements"
-import { composeReading } from "./layout"
-import { Suggestion } from "./suggestion"
+import { readingNote } from "./reading-notes"
+import { GateDetail } from "./gate-detail"
+import { WordPair } from "./word-detail"
+import { MenuRow, Toggle } from "./elements"
+import { composeMessage } from "./message-layout"
 
 export function proofSummary(a, b) {
   if (a.error || b.error) return a.error || b.error
@@ -26,10 +26,12 @@ export function proofSummary(a, b) {
 }
 
 const examples = [
+  ["Call Jill", "The train is late. I'll call Jill at 11."],
+  ["Home", D.messages[2]],
+  ["Gate number", D.messages[1]],
+  ["Lost book", D.messages[3]],
   ["Umbrella", D.messages[8]],
-  ["The visitor", D.chapters[0].text],
-  ["Lost property", D.chapters[2].text],
-  ["Train times", D.messages[6]],
+  ["Two stops", D.messages[6]],
   ["Temperature", D.messages[4]],
   ["Wednesday", D.messages[5]],
   ["Contextual r", "rerun"],
@@ -40,28 +42,24 @@ export function Tester() {
   const [graded, setGraded] = useState(true)
   const [move, setMove] = useState(true)
   const [pages, setPages] = useState([0, 0])
-  const [left, right] = useMemo(() => [composeReading("I", text, move), composeReading("TT", text)], [text, move])
+  const [left, right] = useMemo(() => [composeMessage("I", text, move), composeMessage("TT", text)], [text, move])
   const change = (value: string) => {
     setText(value)
     setPages([0, 0])
   }
-  const sampleIndex = examples.findIndex(([, sample]) => text === sample)
-  const group = sampleIndex < 0 ? "115.custom" : "115." + (sampleIndex + 1)
-  const summary = proofSummary(left, right)
+  const note = readingNote(text, Math.max(...pages))
+  const gate = text === D.messages[1]
   return (
     <section className="paper-section sample-section" id="try" aria-labelledby="try-title">
       <div className="wrap">
         <div className="section-top">
           <div>
-            <div className="kicker">
-              <Id>115</Id> Compare with Tom Thumb
-            </div>
-            <h2 id="try-title">How much fits?</h2>
+            <div className="kicker">Compare with Tom Thumb</div>
+            <h1 id="try-title">Try your text</h1>
           </div>
           <p>
-            In Tom Thumb each letter takes {D.fonts.TT.i[0]} columns. In Fido Six, <strong>i</strong> takes{" "}
-            {D.fonts.I.i[0]}, <strong>w</strong> takes {D.fonts.I.w[0]} and <strong>m</strong> takes {D.fonts.I.m[0]}.
-            Both faces get all 64 columns to fit the same words.
+            Try a name, a time or a message you’d actually want to read across the room. Both displays show the same
+            words and choose their own line breaks.
           </p>
         </div>
         <div className="tester">
@@ -92,85 +90,48 @@ export function Tester() {
               Printable ASCII · Text stays in this browser
             </span>
           </div>
+          {note && !gate && (
+            <div className="tester-caption" aria-live="polite">
+              <strong>{note.title}</strong>{" "}
+              {text === "rerun" && !graded
+                ? "The tips match with graded light off. Turn it on to see the second r soften before u."
+                : note.body}
+            </div>
+          )}
           <div className="test-panels">
-            <Panel
-              id={group + ".a"}
-              face="I"
-              proof={left}
-              graded={graded}
-              page={pages[0]}
-              setPage={(n) => setPages([n, pages[1]])}
-            />
-            <Panel
-              id={group + ".b"}
-              face="TT"
-              proof={right}
-              graded={graded}
-              page={pages[1]}
-              setPage={(n) => setPages([pages[0], n])}
-            />
+            <Panel face="I" proof={left} graded={graded} page={pages[0]} setPage={(n) => setPages([n, pages[1]])} />
+            <Panel face="TT" proof={right} graded={graded} page={pages[1]} setPage={(n) => setPages([pages[0], n])} />
           </div>
+          {gate && <GateDetail graded={graded} />}
+          {text === "rerun" && <WordPair word="rerun" graded={graded} />}
+          {text === D.messages[5] && <WordPair word="warm" graded={graded} />}
           <div className="result-line">
-            <output htmlFor="message" aria-live="polite">
-              {summary}
-            </output>
+            <a className="text-link" href="#read">
+              Read a short story
+            </a>
             <div className="toggle-group">
               <Toggle label="Adaptive descenders" checked={move} onChange={setMove} />
               <Toggle label="Graded light" checked={graded} onChange={setGraded} />
             </div>
           </div>
-          <p className="release-explain">
-            {text === "rerun" ? (
-              <>
-                In <b>rerun</b>, the first r keeps full light at 3C. The second r softens 3C before u. Adaptive
-                descenders do not change either r.
-              </>
-            ) : (
-              <>
-                Turn off adaptive descenders to see where <b>g j p q y</b> sit before Fido checks for room below. Graded
-                light softens individual dots while keeping the same spacing.
-              </>
-            )}
-          </p>
+          <details className="release-explain">
+            <summary>What changes as I type?</summary>
+            <p>
+              When a sentence ends at the edge of a line, this tester can spend a spare line on a pause. Both faces get
+              the same opportunity.
+            </p>
+            <p>
+              Fido Six gives the i two columns and the w five. In Tom Thumb both take four. A narrow letter can buy
+              enough room to keep a whole word on the same line.
+            </p>
+            <p>
+              Adaptive descenders let g, j, p, q and y sit lower when there’s space beneath them. Graded light lets one
+              dot play a quieter part, like the softer tip on the second r in “rerun”.
+            </p>
+            {!left.error && !right.error && <p>{proofSummary(left, right)}</p>}
+          </details>
         </div>
       </div>
     </section>
-  )
-}
-
-export function ReleaseHome() {
-  return (
-    <main className="release-home">
-      <FilmIntro />
-      <Tester />
-      <ReaderSpecimen />
-      <section className="wrap use-font" id="pixlet">
-        <div>
-          <div className="kicker">95 printable characters · Six rows</div>
-          <h2>Use Fido Six in Pixlet</h2>
-          <p>
-            Open the example, change the sentence and render it. The app includes the letter shapes, spacing rules and
-            four levels of light. It runs without a font install.
-          </p>
-          <div className="release-links">
-            <a className="release-download" href="./fido-six.zip" download>
-              Download the Pixlet kit
-            </a>
-            <a href="#read/86">Read four short stories</a>
-          </div>
-          <p className="micro">A standalone .star app, editable source and 1-bit and 2-bit BDF files.</p>
-          <p className="micro">
-            Fido Six by imajes · <a href="./notices.txt">OFL 1.1 font and MIT Pixlet code</a>
-          </p>
-          <Suggestion />
-        </div>
-        <figure className="release-example">
-          <Matrix grid={rendered(composeReading("I", D.example).grids[0], white, true)} label={D.example} />
-          <figcaption>
-            <Id>116</Id> The example app · 64 × 32
-          </figcaption>
-        </figure>
-      </section>
-    </main>
   )
 }

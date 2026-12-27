@@ -4,26 +4,35 @@ import {
   Download,
   Grid3X3,
   PanelLeft,
+  Play,
   RectangleHorizontal,
   RotateCcw,
   SkipForward,
   Type,
 } from "lucide-react"
 import { DotWordmark } from "./elements"
+import { filmFinished, leavesFilm, startFilm } from "./film-playback"
 
 const film = "./fido-six-128.mp4"
 const poster = "./fido-six-128.webp"
 const seen = "fido-six:film-128:finished"
-type View = "film" | "links" | "unavailable"
+type View = "film" | "links" | "ready" | "unavailable"
+
+type InlineVideo = HTMLVideoElement & {
+  webkitDisplayingFullscreen?: boolean
+  webkitExitFullscreen?: () => void
+}
 
 function initialView(): View {
   if (typeof window === "undefined") return "film"
-  if (["#try", "#pixlet", "#specimen"].includes(window.location.hash)) return "links"
+  if (leavesFilm(window.location.hash)) return "links"
   try {
-    return window.sessionStorage.getItem(seen) === "yes" ? "links" : "film"
+    if (window.sessionStorage.getItem(seen) === "yes") return "links"
   } catch {
-    return "film"
+    /* The controls also work without storage. */
   }
+  const dataSaver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  return dataSaver || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "ready" : "film"
 }
 
 export function FilmActions() {
@@ -33,7 +42,7 @@ export function FilmActions() {
         <Type aria-hidden="true" />
         <span>
           <b>Try your text</b>
-          <small>Compare it with Tom Thumb</small>
+          <small>See how your words read on a display</small>
         </span>
         <ArrowDownRight aria-hidden="true" />
       </a>
@@ -49,7 +58,7 @@ export function FilmActions() {
         <Grid3X3 aria-hidden="true" />
         <span>
           <b>Explore the specimen</b>
-          <small>Inspect all 95 characters</small>
+          <small>All 95 characters and their contextual forms</small>
         </span>
         <ArrowDownRight aria-hidden="true" />
       </a>
@@ -57,15 +66,16 @@ export function FilmActions() {
   )
 }
 
-export function FilmIntro() {
-  const [view, setView] = useState<View>(initialView)
+export function FilmIntro({ firstVisit = true }: { firstVisit?: boolean }) {
+  const [view, setView] = useState<View>(() => (firstVisit ? initialView() : "links"))
   const [wide, setWide] = useState(true)
   const theater = view === "film" && wide
-  const player = useRef<HTMLVideoElement>(null)
+  const player = useRef<InlineVideo>(null)
   const controls = useRef<HTMLElement>(null)
   const focusNext = useRef(false)
   const replay = useRef(false)
   const reveal = useRef(false)
+  const closing = useRef(false)
 
   // When someone changes the size from below the film, keep the whole
   // picture in view. Never pull a visitor back from another section.
@@ -96,9 +106,20 @@ export function FilmIntro() {
     return () => window.removeEventListener("keydown", leave)
   }, [theater])
 
-  function finish(next: View) {
+  function finish(next: Exclude<View, "film">, navigating = false) {
+    if (closing.current) return
+    closing.current = true
+    const video = player.current
+    if (video && document.fullscreenElement === video) void document.exitFullscreen().catch(() => {})
+    else if (video?.webkitDisplayingFullscreen) {
+      try {
+        video.webkitExitFullscreen?.()
+      } catch {
+        /* Native playback may already be closing. Still restore the page. */
+      }
+    }
     const active = document.activeElement
-    focusNext.current = !!active && !!controls.current?.contains(active)
+    focusNext.current = !navigating && !!active && !!controls.current?.contains(active)
     if (next === "links") {
       try {
         window.sessionStorage.setItem(seen, "yes")
@@ -119,31 +140,43 @@ export function FilmIntro() {
     if (!video) return
     const explicit = replay.current
     replay.current = false
-    const dataSaver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
     if (explicit) video.focus({ preventScroll: true })
-    if (explicit || (!reduced.matches && !dataSaver)) {
-      // Browsers that decline silent autoplay still expose the poster and native play controls.
-      video.muted = true
-      void video.play().catch(() => {})
+    const cancelStart = startFilm(video, () => finish(explicit ? "unavailable" : "ready"))
+    const checkEnd = () => {
+      if (filmFinished(video)) finish("links")
     }
     const onAnchor = () => {
-      if (["#try", "#pixlet", "#specimen"].includes(window.location.hash)) video.pause()
+      if (leavesFilm(window.location.hash)) finish("links", true)
     }
     const onMotion = () => {
-      if (reduced.matches) video.pause()
+      if (reduced.matches) finish("ready")
     }
     const observer =
       typeof IntersectionObserver === "undefined"
         ? null
         : new IntersectionObserver(([entry]) => {
-            if (!entry.isIntersecting && !document.fullscreenElement) video.pause()
+            if (
+              !entry.isIntersecting &&
+              entry.boundingClientRect.bottom <= 0 &&
+              !document.fullscreenElement &&
+              !video.webkitDisplayingFullscreen
+            )
+              finish("links", true)
           })
     observer?.observe(video)
+    const checkpoints = ["timeupdate", "pause", "seeked", "webkitendfullscreen"]
+    for (const event of checkpoints) video.addEventListener(event, checkEnd)
+    document.addEventListener("fullscreenchange", checkEnd)
+    document.addEventListener("visibilitychange", checkEnd)
     window.addEventListener("hashchange", onAnchor)
     reduced.addEventListener("change", onMotion)
     return () => {
+      cancelStart()
       observer?.disconnect()
+      for (const event of checkpoints) video.removeEventListener(event, checkEnd)
+      document.removeEventListener("fullscreenchange", checkEnd)
+      document.removeEventListener("visibilitychange", checkEnd)
       window.removeEventListener("hashchange", onAnchor)
       reduced.removeEventListener("change", onMotion)
       video.pause()
@@ -158,8 +191,16 @@ export function FilmIntro() {
         <h1 aria-label="Fido Six">
           <DotWordmark />
         </h1>
-        <p>I wanted to finish a sentence before it scrolled off my Tidbyt.</p>
-        <span className="film-author">By imajes</span>
+        <p>I only meant to slow down the news on my Tidbyt.</p>
+        <p className="film-purpose">
+          I wanted time to finish a sentence. Then I started borrowing space from the i to give the w room to breathe. I
+          lined the letters up, let the g dip between lines, and spent an absurd amount of time on one dim dot at the
+          foot of an f.
+        </p>
+        <p className="film-purpose">Somewhere along the way, a few hacks turned into a typeface.</p>
+        <a href="#about" className="film-author">
+          How I made Fido Six · imajes
+        </a>
       </div>
       <figure className="film-player" ref={controls} aria-label="How I made Fido Six">
         <div className="film-stage">
@@ -200,7 +241,7 @@ export function FilmIntro() {
               <a href={film}>Open the film as an MP4</a>
             ) : (
               <>
-                <span className="film-id">#128</span> How I made Fido Six <span className="film-duration">· 0:59</span>
+                How I made Fido Six <span className="film-duration">· 0:59</span>
               </>
             )}
           </span>
@@ -235,12 +276,14 @@ export function FilmIntro() {
             <button
               type="button"
               onClick={() => {
+                closing.current = false
                 replay.current = true
                 changeSize(true)
                 setView("film")
               }}
             >
-              <RotateCcw size={16} aria-hidden="true" /> Replay film
+              {view === "links" ? <RotateCcw size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+              {view === "links" ? "Replay film" : "Play film"}
             </button>
           )}
         </figcaption>

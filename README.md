@@ -16,6 +16,8 @@ Take *wig*. In Tom Thumb, the *w* and *i* get four columns each. Fido Six gives 
 
 Open [the standalone Pixlet app](pixlet/fido-six-127.star) in Pixlet or add it to Tronbyt as a custom app. Set **Text** to a sentence of your own. For a longer message, **Screen** selects which page to read. The app has no network or account dependencies.
 
+Use ordinary spaces. The app adjusts the gaps between letters and words, then uses spare rows to separate complete thoughts. In a copy of the file, replace `main` with [this example](https://fido-six.imaj.es/#pixlet/app) to pass your own message to `fido_text(message)`.
+
 With the Pixlet CLI installed, run this from the repository root.
 
 ```zsh

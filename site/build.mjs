@@ -63,7 +63,7 @@ const result = await build({
 
 function notices() {
   const entries = [
-    "Fido Six · imajes · #127\nFont drawings, metrics and spacing · OFL 1.1 · Reserved Font Name: Fido Six\n" + ofl,
+    "Fido Six · imajes\nFont drawings, metrics and spacing · OFL 1.1 · Reserved Font Name: Fido Six\n" + ofl,
     "Renderer, site code and tools · MIT\n" + mit,
     "Tom Thumb · Brian Swetland and Robey Pointer · CC0 option\nhttps://robey.lag.net/2010/01/23/tiny-monospace-font.html\nhttps://creativecommons.org/publicdomain/zero/1.0/",
     "How I made Fido Six · Film, poster and editorial text © 2026 imajes.",

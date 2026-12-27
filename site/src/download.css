@@ -1,0 +1,203 @@
+.download-guide {
+  display: block;
+  padding-block: clamp(20px, 3vw, 48px) 54px;
+}
+.kit-head,
+.kit-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 30px 6%;
+}
+.kit-head h1 {
+  margin-block: 10px 14px;
+  font-size: clamp(38px, 4.4vw, 62px);
+}
+.download-guide p {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.48;
+  max-width: 58ch;
+}
+.kit-head .release-links {
+  justify-self: end;
+  white-space: nowrap;
+  display: grid;
+  gap: 8px;
+  text-align: center;
+  margin: 0;
+}
+.download-guide .release-download {
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+}
+.download-guide .release-download:hover {
+  background: color-mix(in srgb, var(--green) 90%, var(--ink));
+}
+.kit-head .release-links > span,
+.download-guide .micro,
+.kit-fine > p {
+  font-size: 15px;
+  color: var(--muted);
+}
+.download-guide nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(21px, 3.5vw, 56px);
+  margin-block: clamp(14px, 1.8vw, 28px) clamp(18px, 2.3vw, 36px);
+  border-bottom: 1px solid var(--line);
+}
+.download-guide nav a {
+  color: var(--copy);
+  font-weight: 550;
+  font-size: 18px;
+  padding-block: 10px 12px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.download-guide nav a[aria-current],
+.download-guide nav a:hover {
+  color: var(--green);
+  border-color: currentColor;
+}
+.kit-example h2 {
+  margin-bottom: 15px;
+  font-size: clamp(28px, 3vw, 42px);
+}
+.kit-instructions p + p {
+  margin-top: 12px;
+}
+.kit-instructions code {
+  color: var(--ink);
+  font: 0.86em/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.kit-instructions a,
+.kit-fine > p a,
+.kit-existing a {
+  color: var(--green);
+  font-weight: 550;
+}
+.kit-instructions a:hover,
+.kit-fine > p a:hover,
+.kit-existing a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.download-guide .release-example figcaption {
+  text-align: center;
+}
+.kit-instructions,
+.kit-change,
+.kit-head > div {
+  min-width: 0;
+}
+.kit-code {
+  border-radius: 10px;
+  background: #101a20;
+  color: #e7f0ed;
+  margin-block: 18px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.kit-code > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+  border-bottom: 1px solid #304148;
+  color: #b2c2c9;
+  font-size: 15px;
+}
+.kit-code button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #91d3c2;
+  font-weight: 550;
+}
+.kit-code button:hover {
+  color: #faf3d8;
+}
+.kit-code pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+  padding: 13px 16px 17px;
+}
+.kit-code code {
+  color: inherit;
+  font-size: clamp(13px, 1.07vw, 15px);
+  line-height: 1.6;
+}
+.kit-example .advance-demo {
+  display: grid;
+  gap: 15px;
+  max-width: 460px;
+  justify-self: center;
+  color: var(--copy);
+  font-size: 17px;
+  line-height: 1.4;
+}
+.advance-demo svg {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: #10181c;
+  padding-block: 10px;
+}
+.advance-demo svg text {
+  font: 16px var(--mono);
+  fill: #91d3c2;
+  text-anchor: middle;
+}
+.advance-demo label {
+  color: var(--ink);
+}
+.kit-fine {
+  margin-top: clamp(28px, 4.2vw, 64px);
+}
+@media (max-width: 1010px) {
+  .kit-head,
+  .kit-example {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .kit-head .release-links {
+    justify-self: start;
+  }
+  .download-guide nav a {
+    font-size: 16px;
+  }
+  .download-guide .release-example {
+    margin-inline: 2.7%;
+  }
+}
+
+.kit-change {
+  display: grid;
+  gap: 20px;
+}
+.kit-change > label {
+  justify-self: center;
+}
+
+.kit-existing {
+  max-width: 740px;
+  padding-top: 30px;
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.kit-existing h2 {
+  font-size: clamp(24px, 2.4vw, 36px);
+}
+.kit-existing p {
+  margin-top: 14px;
+}
+.kit-existing p code {
+  font-size: 0.85em;
+}

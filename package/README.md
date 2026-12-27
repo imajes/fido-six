@@ -11,6 +11,40 @@ Fido Six is a six-row bitmap font by imajes for 64 × 32 displays. Start with th
 
 The example draws the selected forms directly, so it needs no font installation, account, network service or device settings.
 
+## Render your own message
+
+From the extracted kit, pass the text and screen directly to Pixlet.
+
+```zsh
+pixlet render --output train.webp fido-six-127.star 'message=Train to Uptown in 7 min' screen=1
+```
+
+The quoted `message=...` is one command-line argument. Use `screen=2` for the next 64 × 32 screen when the message spans more than one screen.
+
+## Use the renderer in your app
+
+To build a dynamic message without installing a font, copy `fido-six-127.star` to `next-train.star`, keep its existing data and helper definitions, and replace only `main` with this function.
+
+```starlark
+def main(config):
+    stop = config.get("stop", "Uptown")
+    minutes = config.get("minutes", "7")
+    message = "Train to %s in %s min" % (stop, minutes)
+    return render.Root(child = fido_text(message))
+```
+
+Render the copy with different values.
+
+```zsh
+pixlet render --output next-train.webp next-train.star stop=Downtown minutes=4
+```
+
+`fido_text` accepts a plain string with ordinary single spaces and returns a 64 × 32 child. It applies the included proportional advances, pair adjustments, fitted word spaces, whole-word line breaks, contextual r and safe descender placement. Use `fido_text(message, 2)` for the second screen. You do not need to place letters or add `Spacer` widgets. The extra `stop` and `minutes` keys work from the Pixlet command line. Add matching schema fields separately if you want those controls in an app-settings UI.
+
+BDF readers get the fixed glyph forms and advances. Their own tool supplies layout. The BDF files do not include `fido_text`, contextual selection, adaptive placement, fitted spacing or pagination.
+
+The renderer measures the dots on each line after it wraps the words. When two sentences fit on separate lines, it can leave a blank line between them. It checks the tails of letters again after adjusting the space.
+
 ## License and naming
 
 - `OFL.txt` applies to the font masks, advances and font metric/spacing data. The Reserved Font Name is **Fido Six**.

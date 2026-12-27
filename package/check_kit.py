@@ -124,7 +124,8 @@ def check(directory):
     app = (root / "fido-six-127.star").read_text()
     if app.count('load("render.star", "render")') != 1 or app.count('load("schema.star", "schema")') != 1:
         raise ValueError("Check the two stock Pixlet imports.")
-    if ("TEXT = " not in app or "def get_schema()" not in app
+    if ("TEXT = " not in app or "def fido_text(text, screen = 1):" not in app
+            or "def get_schema()" not in app
             or "def contextual_form(" not in app or "def contextual_placement_grid(" not in app):
         raise ValueError("standalone app structure differs")
     for block in (commented(FONT_SCOPE, ofl, "#"), commented(CODE_SCOPE, mit, "#")):

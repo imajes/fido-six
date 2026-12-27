@@ -1,0 +1,40 @@
+.gate-detail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 18px 0 0;
+  color: var(--copy);
+  font: 400 18px/1.45 var(--sans);
+}
+.gate-detail figcaption {
+  flex: 1 1 15rem;
+  text-wrap: pretty;
+}
+.gate-detail strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+.gate-detail table {
+  width: min(100%, 440px);
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 15px;
+}
+.gate-detail th {
+  color: var(--ink);
+  font-weight: 550;
+  text-align: center;
+}
+.gate-detail tr > :first-child {
+  width: 27%;
+  text-align: left;
+}
+.gate-detail svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #10181c;
+  border-radius: 5px;
+}

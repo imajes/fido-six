@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_kit
 
 
-RELEASE_SHA256 = "b89eef4b3242eab10aedae03171f56575d7323479c93533bdc94f72ff3ead2cf"
+RELEASE_SHA256 = "840ac8bf64726f624f829465e566efa76638cf866982822481b99e67ab22a45b"
 
 
 class BuildKitTest(unittest.TestCase):
@@ -57,6 +57,10 @@ class BuildKitTest(unittest.TestCase):
             "fixed r with a softer arm dot at 3C, level 2",
         )
         self.assertEqual(source["fixed_bdf"]["r_form"], "r\u00b73")
+        self.assertIn("def fido_text(text, screen = 1):", app)
+        self.assertIn('message = "Train to %s in %s min" % (stop, minutes)', readme)
+        self.assertIn("return render.Root(child = fido_text(message))", readme)
+        self.assertNotIn("Spacer(", readme)
 
     def test_template_contains_code_once_and_data_as_tokens(self):
         template = build_kit.TEMPLATE.read_text()
@@ -67,7 +71,11 @@ class BuildKitTest(unittest.TestCase):
         ):
             self.assertEqual(template.count(token), 1)
         self.assertIn("def contextual_form(text, index):", template)
-        self.assertIn("grid = contextual_placement_grid(pages[number - 1], DESCENDERS)", template)
+        self.assertIn("grid = spaced_panel_grid(pages, number - 1)", template)
+        self.assertIn("def fido_text(text, screen = 1):", template)
+        self.assertIn("return panel(grid, [\"#000000\", \"#555555\", \"#aaaaaa\", \"#ffffff\"])", template)
+        self.assertIn("config.get(\"message\", TEXT)", template)
+        self.assertIn("config.get(\"screen\", \"1\")", template)
 
     def test_canonical_edit_drives_every_font_export(self):
         source = build_kit.load_source()

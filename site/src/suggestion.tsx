@@ -30,14 +30,7 @@ export function Suggestion({ glyph = "", example = "", cell = "" }) {
     const context = oneLine(word) || "[word or example]"
     const change = oneLine(issue) || "[what you would change]"
     return (
-      "Fido Six #127 · " +
-      subject +
-      " in “" +
-      context +
-      "”" +
-      (matrixCell ? " · cell " + matrixCell : "") +
-      " · " +
-      change
+      "Fido Six · " + subject + " in “" + context + "”" + (matrixCell ? " · cell " + matrixCell : "") + " · " + change
     )
   }, [selected, word, issue, matrixCell])
 

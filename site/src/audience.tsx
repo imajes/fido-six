@@ -1,69 +1,87 @@
 import { useLayoutEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
 import { Appearance, Wordmark } from "./elements"
-import { D } from "./type"
-import { ReleaseHome } from "./release"
+import { FilmIntro } from "./release-film"
+import { Tester } from "./release"
+import { DownloadKit } from "./download"
+import { ReaderSpecimen, specimenLetter } from "./reader-specimen"
 import { RepositoryLink } from "./repository-link"
 import { Story, Messages, Night } from "./flow"
+import { About } from "./about"
+import { readingPath, storyHref } from "./routes"
 
-export function ReaderRoom({ path }: { path: string }) {
-  const [, part = "", leaf = ""] = path.split("/")
-  const reading = path === "#read" || path.startsWith("#read/")
-  const index = Math.max(
-    0,
-    D.chapters.findIndex((s) => s.id === part),
+const nav = [
+  ["#read", "Reading room"],
+  ["#try", "Try your text"],
+  ["#specimen", "Specimen"],
+  ["#pixlet", "Get the font"],
+  ["#about", "About"],
+] as const
+
+function ReadingSection({ path, home }: { path: string; home: boolean }) {
+  const { mode, index, leaf } = readingPath(path)
+  const Heading = home ? "h2" : "h1"
+  return (
+    <section className="wrap reading-room audience" data-room={mode} aria-labelledby="reading-title">
+      <header className="reading-head">
+        <Heading id="reading-title">Reading room</Heading>
+        <nav aria-label="Reading room">
+          {[
+            ["stories", "#read", "Stories"],
+            ["messages", "#read/messages", "Messages"],
+            ["night", "#read/night", "Night"],
+          ].map(([key, href, label]) => (
+            <a key={key} href={href} aria-current={mode === key ? "page" : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+      </header>
+      {mode === "messages" ? (
+        <Messages index={index} />
+      ) : mode === "night" ? (
+        <Night leaf={leaf} />
+      ) : (
+        <Story
+          index={index}
+          leaf={leaf}
+          go={(i) => {
+            location.hash = storyHref(i)
+          }}
+        />
+      )}
+    </section>
   )
-  const mode = part === "85" ? "messages" : part === "93" ? "night" : "stories"
+}
+
+const pageFor = (path: string) => nav.find(([href]) => path === href || path.startsWith(href + "/"))
+
+export function ReaderRoom({ path, firstVisit = true }: { path: string; firstVisit?: boolean }) {
+  const page = pageFor(path)?.[0]
   return (
     <>
       <header className="head">
         <div className="wrap line-head">
           <Wordmark />
           <nav className="release-nav" aria-label="Fido Six">
-            <a href="#try">Try your text</a>
-            <a href="#specimen">Specimen</a>
-            <a href="#read/86" aria-current={reading ? "page" : undefined}>
-              Reading room
-            </a>
-            <a href="#pixlet">Get the font</a>
+            {nav.map(([href, label]) => (
+              <a key={href} href={href} aria-current={page === href ? "page" : undefined}>
+                {label}
+              </a>
+            ))}
           </nav>
           <RepositoryLink />
           <Appearance />
         </div>
       </header>
-      {reading ? (
-        <main className="wrap reading-room audience" data-room={mode}>
-          <header className="reading-head">
-            <h1>Reading room</h1>
-            <nav aria-label="Reading room">
-              {[
-                ["stories", "86", "Stories"],
-                ["messages", "85", "Messages"],
-                ["night", "93", "Night"],
-              ].map(([key, id, label]) => (
-                <a key={id} href={"#read/" + id} aria-current={mode === key ? "page" : undefined}>
-                  {label}
-                </a>
-              ))}
-            </nav>
-          </header>
-          {mode === "messages" ? (
-            <Messages leaf={leaf} />
-          ) : mode === "night" ? (
-            <Night leaf={leaf} />
-          ) : (
-            <Story
-              index={index}
-              leaf={leaf}
-              go={(i) => {
-                location.hash = "read/" + D.chapters[i].id
-              }}
-            />
-          )}
-        </main>
-      ) : (
-        <ReleaseHome />
-      )}
+      <main className="release-home" id="main">
+        {!page && <FilmIntro firstVisit={firstVisit} />}
+        {(!page || page === "#read") && <ReadingSection path={path} home={!page} />}
+        {page === "#try" && <Tester />}
+        {page === "#specimen" && <ReaderSpecimen key={path} initial={specimenLetter(path)} />}
+        {page === "#pixlet" && <DownloadKit path={path} />}
+        {page === "#about" && <About />}
+      </main>
       <footer>
         <div className="wrap colophon">
           <span>Fido Six · Drawn for 64 × 32 displays</span>
@@ -74,21 +92,23 @@ export function ReaderRoom({ path }: { path: string }) {
     </>
   )
 }
+
 function App() {
-  const [path, set] = useState(location.hash)
+  const [route, set] = useState(() => ({ path: location.hash, firstVisit: true }))
   useLayoutEffect(() => {
-    const navigate = () => {
-      set(location.hash)
-      if (!["#try", "#pixlet", "#specimen"].includes(location.hash)) window.scrollTo(0, 0)
-    }
+    const navigate = () => set({ path: location.hash, firstVisit: false })
     window.addEventListener("hashchange", navigate)
     return () => window.removeEventListener("hashchange", navigate)
   }, [])
   useLayoutEffect(() => {
-    const id = path.slice(1)
-    if (id === "try" || id === "pixlet" || id === "specimen") document.getElementById(id)?.scrollIntoView()
-    document.title = (path.startsWith("#read") ? "Reading room · " : "") + "Fido Six"
-  }, [path])
-  return <ReaderRoom path={path} />
+    const page = pageFor(route.path)
+    document.title = (page ? page[1] + " · " : "") + "Fido Six"
+    if (route.path === "#specimen/context") {
+      const heading = document.getElementById("contextual-forms")
+      heading?.focus({ preventScroll: true })
+      heading?.scrollIntoView({ block: "start" })
+    } else window.scrollTo(0, 0)
+  }, [route])
+  return <ReaderRoom {...route} />
 }
 if (typeof document !== "undefined") createRoot(document.getElementById("root")!).render(<App />)

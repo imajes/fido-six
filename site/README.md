@@ -1,6 +1,8 @@
 # Fido Six specimen
 
-[Watch the film](https://fido-six.imaj.es/) · [Try a sentence](https://fido-six.imaj.es/#try) · [Inspect the face](https://fido-six.imaj.es/#specimen) · [Read a story](https://fido-six.imaj.es/#read/86)
+[Watch the film](https://fido-six.imaj.es/) · [Try a sentence](https://fido-six.imaj.es/#try) · [Inspect the face](https://fido-six.imaj.es/#specimen) · [Read a story](https://fido-six.imaj.es/#read/sunday)
+
+The homepage opens with the film and the first story in the Reading room. The [flight notice](https://fido-six.imaj.es/#read/messages/flight) lets a reader check the gate after seeing it. In the [specimen](https://fido-six.imaj.es/#specimen/t), switch the crossbar and turned foot off to see what separates a t from an l. For the softer r and the five adaptive descenders, open [Contextual forms](https://fido-six.imaj.es/#specimen/context).
 
 The site is a static React app. The browser fits the text, chooses contextual forms and paints each panel locally. It needs no server API, credentials or device.
 
@@ -28,13 +30,14 @@ The website build includes the checked-in [Pixlet ZIP](../dist/fido-six.zip). Af
 
 - [The source tables](../font/fido-six-127.json) drive the tester, specimen and Pixlet app. [The fitter](src/layout.ts) places whole words and [the painter](src/placement.ts) checks the space below a descender on the composed page.
 - [The comparison data](src/tom-thumb.json) contains the printable ASCII forms from [Tronbyt Pixlet v0.56.0](https://github.com/tronbyt/pixlet/blob/v0.56.0/fonts/tom-thumb.bdf) and word-boundary data. [Tom Thumb](https://robey.lag.net/2010/01/23/tiny-monospace-font.html) is by Brian Swetland and Robey Pointer, used under the [CC0 option](https://creativecommons.org/publicdomain/zero/1.0/).
-- [The reading room](src/flow.tsx) composes [four short stories and nine messages](src/examples.json) using the same layout code as the text box. [Reference layouts](test/layouts.json) are test fixtures. The application never reads preselected line breaks.
+- [The reading room](src/flow.tsx) composes [four short stories and nine messages](src/examples.json) using the same layout code as the text box. [Reference layouts](test/layouts.json) are test fixtures. The application never reads preselected line breaks. The [word fitter](src/word-spacing.ts) discourages a lone final word when its ink reaches at most 40% of the available width. A three-line note ending on a longer word favors a gradual taper. Both faces use the same scoring rules.
+- [The specimen notes](src/glyph-notes-public.json) pair each character with a real word or expression. [The contextual samples](src/contextual-specimen.tsx) use the same placement decisions as a message. The [two-dot experiment](src/word-detail.tsx) deliberately changes the drawing in the word while keeping its letter positions fixed.
 - [The night estimate](src/profile.json) consists of two averaged spot profiles, one bright and one dim. They approximate the way LEDs looked in a camera at low brightness. The controls let you compare that estimate with clean dots at the same pitch.
 
 ## Checks
 
-`npm test` type-checks the app and verifies 14 reading views and 35 rendered screens across both faces. It checks the 95 printable characters, the two forms of r, the film destinations and the layout fixtures. Tests include an example in which Tom Thumb uses fewer lines.
+`npm test` type-checks the app and verifies 25 reading views and 35 rendered screens across both faces. It checks the 95 printable characters, the two forms of r, the film destinations and the layout fixtures. Tests include an example in which Tom Thumb uses fewer lines.
 
-The first visit opens [the film](src/release-film.tsx) in theater mode. Use **Exit theater** or press Escape to see the byline without restarting the film. Skip or finish the film to see the three links again. Replay reopens the wide player. Try a sentence, inspect both r forms, then download the kit. The direct links should take you straight to their section. The page honors reduced motion and retains Replay.
+The first visit opens [the film](src/release-film.tsx) in theater mode. Use **Exit theater** or press Escape to see the byline without restarting the film. Skip or finish the film to see the three links again. A blocked start returns to the links. A deliberate pause should keep the film open. Replay reopens the wide player. Try a sentence, inspect both r forms, then download the kit. The direct links open the requested page. Older numbered bookmarks still resolve. The page honors reduced motion and retains Replay.
 
 The header and footer link to [imajes/fido-six](https://github.com/imajes/fido-six) using the [Primer Octicons GitHub mark](src/octicons-LICENSE.txt). The build collects the licenses of bundled packages in `notices.txt`. Karla, DM Serif Display and the shadcn UI components also have their original license files in this directory.

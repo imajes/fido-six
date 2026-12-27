@@ -1,0 +1,81 @@
+/* Keep the ruler's full width for the 64 LED columns. The case projects
+   out to either side, with room above and below for the rim and feet. */
+.display-bezel {
+  --rim: min(3.385cqi, 30px);
+  container-type: inline-size;
+  display: flow-root;
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+}
+.display-case {
+  display: block;
+  position: relative;
+  margin-block: var(--rim) calc(1.4 * var(--rim));
+}
+.display-bezel .display-case > canvas.matrix,
+.tester .black-box .display-case > canvas.matrix {
+  border-radius: 0;
+}
+.display-bezel::before,
+.display-bezel::after,
+.display-case::before,
+.display-case::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.display-bezel::before,
+.display-bezel::after {
+  z-index: -3;
+  bottom: 0;
+  width: 9.375%;
+  height: calc(0.59 * var(--rim));
+  border-radius: calc(0.22 * var(--rim));
+  background: linear-gradient(#05090b, #171d20 82%, #070c0f);
+  box-shadow: 0 2px 4px #03060938;
+}
+.display-bezel::before {
+  left: 9%;
+}
+.display-bezel::after {
+  right: 9%;
+}
+.display-case::before {
+  z-index: -2;
+  inset: calc(-1 * var(--rim));
+  border-radius: calc(1.08 * var(--rim));
+  background: #704c32 var(--walnut-grain, none) center / 100% 100% no-repeat;
+  box-shadow:
+    inset 0 1px 0 0.5px #efc69b75,
+    inset 0 -1px 1px #331e15,
+    0 calc(0.11 * var(--rim)) #3b251a,
+    0 calc(0.4 * var(--rim)) calc(0.68 * var(--rim)) #03060945;
+}
+.display-case::after {
+  z-index: -1;
+  inset: calc(-0.15 * var(--rim));
+  border-radius: calc(0.4 * var(--rim));
+  background: currentColor;
+  box-shadow:
+    0 0 0 max(0.5px, calc(0.04 * var(--rim))) #413f39,
+    0 0 0 calc(0.19 * var(--rim)) #060b0d,
+    0 0 0 calc(0.29 * var(--rim)) #352219;
+}
+
+/* Use the tester's existing side padding and leave a clear gap between
+   cases in the narrower two-up reading layouts. */
+.black-box:has(> .display-bezel) {
+  overflow: visible;
+  background: transparent;
+  padding-block: 0;
+}
+.black-box > .display-bezel {
+  --rim: 2.798cqi;
+}
+.pair-boards .display-bezel {
+  --rim: min(3.385cqi, 10px);
+}
+.read-sides .display-bezel {
+  --rim: min(3.385cqi, clamp(4px, 0.72vw, 10px));
+}

@@ -109,7 +109,7 @@
   color: #b7c7cd;
   text-align: center;
 }
-.spec-inspect p {
+.spec-inspect > p {
   font-size: 18px;
   color: var(--ink);
   margin: 22px 0 12px;
@@ -140,4 +140,122 @@
   .spec-drawing figcaption {
     font-size: 14px;
   }
+}
+
+.public-specimen .section-top h1 {
+  margin-top: 13px;
+  font-size: clamp(37px, 4.25vw, 62px);
+}
+.spec-jump {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--green);
+  font: 600 17px/1.35 var(--sans);
+  margin-top: 10px;
+}
+.spec-jump:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.spec-keys [data-context] {
+  position: relative;
+}
+.spec-keys [data-context]::after,
+.section-top .spec-jump::before {
+  content: "";
+  background: var(--clay);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.spec-keys [data-context]::after {
+  position: absolute;
+  top: 6%;
+  right: 6%;
+  width: 13%;
+  height: 13%;
+}
+.spec-keys [data-context][aria-pressed="true"]::after {
+  background: currentColor;
+}
+.spec-inspect .spec-keyline {
+  margin-top: 14px;
+}
+.spec-context {
+  margin-top: clamp(36px, 5vw, 72px);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(32px, 4vw, 56px);
+}
+.spec-context [tabindex] {
+  scroll-margin-block: 32px;
+}
+.spec-context h3 {
+  font: 400 clamp(28px, 2.5vw, 36px)/1.15 var(--serif);
+}
+.spec-context p {
+  font-size: 18px;
+  max-width: 66ch;
+  margin-top: 12px;
+}
+.spec-context svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #101b21;
+  border-radius: 7px;
+}
+.context-tips {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: clamp(24px, 5vw, 72px);
+  margin: 32px 0 42px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 38px;
+}
+.context-rerun {
+  margin-top: 20px;
+  max-width: 430px;
+}
+.context-tips > div + div p {
+  margin-top: 0;
+}
+.context-pairs {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px 16px;
+  margin-top: 12px;
+}
+.context-pairs span {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  font-size: 16px;
+  color: var(--copy);
+  margin-bottom: 4px;
+}
+.context-pairs b {
+  color: var(--ink);
+  font: 550 15px/1.3 var(--mono);
+}
+.context-notices {
+  margin-top: 22px;
+  display: grid;
+  gap: 12px;
+}
+.context-row {
+  display: grid;
+  grid-template-columns: 1.6rem repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 16px;
+}
+.context-row b {
+  font: 400 34px/1 var(--serif);
+}
+.context-head {
+  color: var(--copy);
+  font-weight: 550;
+  font-size: 17px;
 }

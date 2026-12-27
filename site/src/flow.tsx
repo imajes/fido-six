@@ -1,11 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ArrowLeft, ArrowRight, ChevronDown, Columns2, Ruler, X } from "lucide-react"
 import { D, at, blank, intensity, run } from "./type"
-import { composeReading } from "./layout"
+import { composeMessage } from "./message-layout"
 import { placedPage } from "./placement"
-import { Arrows, Id, Matrix, Tag, TextLink, Toggle } from "./elements"
+import { Arrows, Matrix, Tag, TextLink, Toggle } from "./elements"
 import { Button } from "./ui/button"
 import { Slider } from "./ui/slider"
+import { readingNote } from "./reading-notes"
+import { storyHref, stories, messageHref, messageOrder, messageTitles } from "./routes"
+import { GateDetail } from "./gate-detail"
+import { WordPair } from "./word-detail"
 
 type Row = [number, string, number[], number[], number]
 type Page = Row[]
@@ -18,7 +22,7 @@ export function pagesFor(text: string, key: string): Page[] {
   const id = key + ":" + text
   const cached = samples.get(id)
   if (cached) return cached
-  const result = composeReading(key, text)
+  const result = composeMessage(key, text)
   if (result.error) throw Error(result.error)
   const pages = result.pages.map((page) =>
     page.map(({ y, text, shifts, gaps, advance }) => [y, text, shifts, gaps, advance]),
@@ -76,23 +80,14 @@ export function bookGrid(key: string, text: string, page = 0, graded = false, la
   return grid
 }
 
-export function BookScreen({
-  face = "I",
-  text,
-  id,
-  page = 0,
-  graded = false,
-  night = false,
-  show = false,
-  layout = face,
-}) {
+export function BookScreen({ face = "I", text, page = 0, graded = false, night = false, show = false, layout = face }) {
   return (
     <Matrix
       grid={bookGrid(face, text, page, graded, layout)}
       back={paper}
       off={paper}
       night={night}
-      label={show ? textAt(text, layout, page) : "Reading sample " + id + ". The transcript is hidden."}
+      label={show ? textAt(text, layout, page) : D.names[face] + " display. Reveal the text to read the transcript."}
     />
   )
 }
@@ -128,29 +123,29 @@ export function visibleSpace(key: string, row: Row, j: number) {
   const reach = last[1] + Math.max(...last[2].map((s: string) => s.replace(/\.+$/, "").length))
   return last[0] - reach + row[3][j - 1] + next[1]
 }
-function Side({ face, text, page, graded, night, id, show, moved, gaps }) {
+function Side({ face, text, page, graded, night, show, moved, gaps }) {
   const pages = pagesFor(text, face)
   const rows = pages[page]
-  const mark = id + "." + face.toLowerCase() + "." + (page + 1)
   return (
     <figure className="reading-side">
       <figcaption>
         <Tag face={face} />
-        {rows && <Id>{mark}</Id>}
       </figcaption>
       {rows ? (
-        <BookScreen face={face} text={text} page={page} graded={graded} night={night} show={show} id={mark} />
+        <BookScreen face={face} text={text} page={page} graded={graded} night={night} show={show} />
       ) : (
         <div className="read-complete">
           All {count(text.split(" ").length, "word")} fit on {count(pages.length, "screen")}.
         </div>
       )}
-      <div className="read-counts">
-        {rows && <span>{count(transcript(rows).split(" ").length, "word")} on this screen</span>}
-        <span>
-          {count(pages.flat().length, "line")} · {count(pages.length, "screen")} total
-        </span>
-      </div>
+      {show && (
+        <div className="read-counts">
+          {rows && <span>{count(transcript(rows).split(" ").length, "word")} on this screen</span>}
+          <span>
+            {count(pages.flat().length, "line")} · {count(pages.length, "screen")} total
+          </span>
+        </div>
+      )}
       {show && rows && (
         <ol className="line-endings" aria-label={D.names[face] + " line breaks"}>
           {rows.map((row, i) => (
@@ -175,7 +170,7 @@ function Side({ face, text, page, graded, night, id, show, moved, gaps }) {
           ))}
         </ol>
       )}
-      {show && rows && <ExtendLine key={mark} face={face} pages={pages} page={page} mark={mark} />}
+      {show && rows && <ExtendLine key={text + ":" + page} face={face} pages={pages} page={page} />}
     </figure>
   )
 }
@@ -199,7 +194,7 @@ export function extendLine(face: string, row: Row, word: string) {
   return { end, grid }
 }
 
-function ExtendLine({ face, pages, page, mark }: { face: string; pages: Page[]; page: number; mark: string }) {
+function ExtendLine({ face, pages, page }: { face: string; pages: Page[]; page: number }) {
   const rows = pages[page]
   const choices = rows.flatMap((row, i) => {
     const next = rows[i + 1] ?? pages[page + 1]?.[0]
@@ -226,7 +221,6 @@ function ExtendLine({ face, pages, page, mark }: { face: string; pages: Page[]; 
             </option>
           ))}
         </select>
-        <Id>{mark + ".l" + line}</Id>
       </div>
       <div className="break-matrix">
         <Matrix
@@ -255,7 +249,18 @@ function ExtendLine({ face, pages, page, mark }: { face: string; pages: Page[]; 
   )
 }
 
-export function Compare({ text, id, start = 0, graded = false, night = false, face = "I" }) {
+// Give shape comparisons a close-up at the same dot pitch in both faces.
+// Line- and page-turn comparisons need the whole display instead.
+export function comparisonWord(text: string, page = 0) {
+  if (page === 0) {
+    if (text === D.messages[5]) return "warm"
+    if (text === D.messages[3]) return "morning"
+    if (text === D.chapters[2].text) return "woman"
+  }
+  return undefined
+}
+
+export function Compare({ text, start = 0, graded = false, night = false, face = "I" }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const left = face,
     right = "TT"
@@ -271,9 +276,14 @@ export function Compare({ text, id, start = 0, graded = false, night = false, fa
     measure(false)
     turn(Math.min(start, last))
     reveal(false)
+    checkGate(false)
     open(true)
     dialog.current?.showModal()
   }
+  const note = readingNote(text, page)
+  const flight = text === D.messages[1]
+  const [checkedGate, checkGate] = useState(false)
+  const detailWord = comparisonWord(text, page)
   const diff = a.flat().length - b.flat().length
   const turns = a.length - b.length
   const moved = opened && show ? firstMove(a, b, page) : undefined
@@ -302,15 +312,11 @@ export function Compare({ text, id, start = 0, graded = false, night = false, fa
         }}
       >
         {opened && (
-          <div className="compare-inside">
+          <div className="compare-inside" data-gate-open={flight && (checkedGate || show) || undefined}>
             <div className="compare-title">
               <div>
-                <div className="kicker">
-                  <Id>{id}</Id> 64 × 32 · Same text
-                </div>
-                <h2>
-                  {D.names[left]} and {D.names[right]}
-                </h2>
+                <div className="kicker">Fido Six and Tom Thumb</div>
+                <h2 aria-live="polite">{note?.title ?? "Read the same words"}</h2>
               </div>
               <Button
                 type="button"
@@ -322,20 +328,7 @@ export function Compare({ text, id, start = 0, graded = false, night = false, fa
                 <X />
               </Button>
             </div>
-            <p className="compare-summary" aria-live="polite">
-              {turns === 0
-                ? lead
-                : D.names[turns < 0 ? left : right] +
-                  " uses " +
-                  (Math.abs(turns) === 1 ? "one fewer screen." : Math.abs(turns) + " fewer screens.")}{" "}
-              {moved
-                ? `“${moved[0].word}” is on line ${moved[0].line + 1} in ${D.names[left]} and line ${moved[1].line + 1} in ${D.names[right]}.`
-                : same
-                  ? "The line breaks match on this screen."
-                  : a[page] && b[page]
-                    ? "The lines break differently on this screen."
-                    : "Only one drawing needs this screen."}
-            </p>
+            {note && <p className="compare-summary">{note.body}</p>}
             <div className="read-sides">
               {[left, right].map((k, side) => (
                 <Side
@@ -343,7 +336,6 @@ export function Compare({ text, id, start = 0, graded = false, night = false, fa
                   face={k}
                   text={text}
                   page={page}
-                  id={id}
                   graded={graded}
                   night={night}
                   show={show}
@@ -352,9 +344,22 @@ export function Compare({ text, id, start = 0, graded = false, night = false, fa
                 />
               ))}
             </div>
+            {detailWord && !night && <WordPair word={detailWord} graded={graded} />}
+            {flight && (checkedGate || show) && <GateDetail graded={graded} />}
             <div className="compare-bottom">
+              {flight && !show && (
+                <button
+                  type="button"
+                  className="gate-open"
+                  aria-expanded={checkedGate}
+                  onClick={() => checkGate(!checkedGate)}
+                >
+                  {checkedGate ? "Hide gate close-up" : "Check the gate"}
+                </button>
+              )}
+
               <button type="button" className="quiet-action" aria-expanded={show} onClick={() => reveal(!show)}>
-                {show ? "Hide text" : "Show line breaks"}
+                {show ? "Hide details" : "Show line breaks"}
               </button>
               {show && <Toggle label="Word gaps in pixels" checked={gaps} onChange={measure} />}
               {last > 0 && (
@@ -372,17 +377,28 @@ export function Compare({ text, id, start = 0, graded = false, night = false, fa
                 </div>
               )}
             </div>
-            {show && gaps ? (
-              <p className="compare-why">
-                The small numbers count dark columns from the last dot of one word to the first dot of the next. The
-                number at the right marks the last lit column of the line.
-              </p>
-            ) : (
-              <p className="compare-why">
-                Tom Thumb gives both i and w four columns. {D.names[left]} gives i {D.fonts[left].i[0]} and w{" "}
-                {D.fonts[left].w[0]}. Each face fits the whole passage independently.
-              </p>
-            )}
+            {show &&
+              (gaps ? (
+                <p className="compare-why">
+                  The small numbers count dark columns between words. On the right, you’ll see how far across the
+                  display the line reaches.
+                </p>
+              ) : (
+                <p className="compare-why" aria-live="polite">
+                  {turns === 0
+                    ? lead
+                    : D.names[turns < 0 ? left : right] +
+                      " uses " +
+                      (Math.abs(turns) === 1 ? "one fewer screen." : Math.abs(turns) + " fewer screens.")}{" "}
+                  {moved
+                    ? `“${moved[0].word}” is on line ${moved[0].line + 1} in ${D.names[left]} and line ${moved[1].line + 1} in ${D.names[right]}.`
+                    : same
+                      ? "The line breaks match on this screen."
+                      : a[page] && b[page]
+                        ? "The lines break differently on this screen."
+                        : "One face has already finished the passage."}
+                </p>
+              ))}
           </div>
         )}
       </dialog>
@@ -471,14 +487,13 @@ export function Story({ index, go, leaf }) {
   const n = pages.length
   const first = page === 0,
     last = page === n - 1
-  const id = story.id + "." + (page + 1)
   const lines = pages[page].map((row) => row[1])
   const step = (j: number) => {
     if (j === n) {
-      go((index + 1) % D.chapters.length)
+      go(stories[(stories.indexOf(index) + 1) % stories.length])
       return
     }
-    location.hash = "read/" + story.id + "/" + (j + 1)
+    location.hash = storyHref(index) + "/" + (j + 1)
   }
 
   return (
@@ -486,25 +501,15 @@ export function Story({ index, go, leaf }) {
       <div className="reader-layout" data-measured={!fit || undefined}>
         <section className="read-stage" aria-label="Story display">
           <div className="folio" aria-live="polite">
-            <span>
-              <Id>{id}</Id> {story.title}
-            </span>
+            <span>{story.title}</span>
             <span>
               Page {page + 1} of {n}
             </span>
           </div>
-          <Compare text={story.text} id={story.id} start={page} graded={graded} night={night} face={face} />
+          <Compare text={story.text} start={page} graded={graded} night={night} face={face} />
           <div className="quiet-screen" ref={room}>
             <div style={{ width: fit ? "100%" : Math.round(ruler * 3.84), maxWidth: "100%" }}>
-              <BookScreen
-                text={story.text}
-                page={page}
-                id={id}
-                face={face}
-                graded={graded}
-                show={reveal}
-                night={night}
-              />
+              <BookScreen text={story.text} page={page} face={face} graded={graded} show={reveal} night={night} />
             </div>
           </div>
           <div className="read-steps">
@@ -544,12 +549,14 @@ export function Story({ index, go, leaf }) {
         </section>
         <aside className="reading-index">
           <h2>Four short stories</h2>
-          <p>Read at your own pace. Each drawing finds its own line breaks and page turns.</p>
+          <p>
+            Read a page, then try the same passage in Tom Thumb. Notice where your eye pauses and what stays together
+            when you turn the page.
+          </p>
           <nav aria-label="Choose a story">
-            {D.chapters.map((item, i) => (
-              <a href={"#read/" + item.id} key={item.id} aria-current={i === index ? "page" : undefined}>
-                <Id>{item.id}</Id>
-                <span>{item.title}</span>
+            {stories.map((i) => (
+              <a href={storyHref(i)} key={i} aria-current={i === index ? "page" : undefined}>
+                <span>{D.chapters[i].title}</span>
                 <ArrowRight size={17} />
               </a>
             ))}
@@ -561,10 +568,10 @@ export function Story({ index, go, leaf }) {
           {night && (
             <p className="night-brief">
               Smaller dots model a camera’s view at 3% brightness.{" "}
-              <a href={"#read/93/" + nightPage(index, page)}>Compare both views</a>.
+              <a href={"#read/night/" + nightPage(index, page)}>Compare both views</a>.
             </p>
           )}
-          <TextLink href="#read/85/5">Compare everyday messages</TextLink>
+          <TextLink href="#read/messages">Can you read the gate number?</TextLink>
         </aside>
       </div>
     </>
@@ -573,23 +580,20 @@ export function Story({ index, go, leaf }) {
 
 export function Night({ leaf }) {
   const pages = D.chapters.flatMap((s) =>
-    pagesFor(s.text, "I").map((_, i) => ({ name: s.title, text: s.text, page: i + 1, story: s.id })),
+    pagesFor(s.text, "I").map((_, i) => ({ name: s.title, text: s.text, page: i + 1, story: D.chapters.indexOf(s) })),
   )
   const pos = Number.isInteger(+leaf) && +leaf >= 1 && +leaf <= pages.length ? +leaf - 1 : 0
   const item = pages[pos]
   const [graded, grade] = useState(true)
   const face = "I"
-  const chosen = "93." + String(pos + 1).padStart(2, "0")
   const go = (i: number) => {
-    location.hash = "read/93/" + (i + 1)
+    location.hash = "read/night/" + (i + 1)
   }
   return (
     <section className="night-room earlier-reading">
       <div className="night-heading">
         <div>
-          <div className="kicker">
-            <Id>93</Id> At the same size
-          </div>
+          <div className="kicker">At the same size</div>
           <h2>How wide is a dot?</h2>
         </div>
         <p>
@@ -597,7 +601,7 @@ export function Night({ leaf }) {
           brightness.
         </p>
       </div>
-      <Compare text={item.text} id={chosen} start={item.page - 1} graded={graded} night face={face} />
+      <Compare text={item.text} start={item.page - 1} graded={graded} night face={face} />
       <div className="night-switch">
         <Toggle label="Graded light" checked={graded} onChange={grade} />
       </div>
@@ -605,19 +609,10 @@ export function Night({ leaf }) {
         {[false, true].map((night, i) => (
           <figure key={i}>
             <figcaption>
-              <Id>{chosen + (night ? ".b" : ".a")}</Id>
               {night ? "Night estimate" : "Solid dots"}
               <Tag face={face} />
             </figcaption>
-            <BookScreen
-              text={item.text}
-              page={item.page - 1}
-              face={face}
-              id={chosen}
-              graded={graded}
-              night={night}
-              show
-            />
+            <BookScreen text={item.text} page={item.page - 1} face={face} graded={graded} night={night} show />
           </figure>
         ))}
       </div>
@@ -638,7 +633,7 @@ export function Night({ leaf }) {
         <div>
           <h3>Read it again</h3>
           <p>{textAt(item.text, face, item.page - 1)}</p>
-          <TextLink href={"#read/" + item.story + "/" + item.page}>Read this story</TextLink>
+          <TextLink href={storyHref(item.story) + "/" + item.page}>Read this story</TextLink>
         </div>
         <div>
           <h3>What the camera saw</h3>
@@ -667,73 +662,57 @@ export function Night({ leaf }) {
   )
 }
 
-const messageNames = [
-  "Hall light",
-  "Flight",
-  "Home",
-  "Train",
-  "Temperature",
-  "Wednesday",
-  "Two stops",
-  "Meeting",
-  "Umbrella",
+const prompts = [
+  "Who’s going to switch the light off?",
+  "Which gate did you read?",
+  "When will they be home, and what have they asked you to do?",
+  "Where did the book go missing?",
+  "Is it above or below zero?",
+  "Look at the last word. Can you make out its first and last letters?",
+  "Could you call out the two stops as you walked past?",
+  "How long have you got before the meeting?",
+  "Can you tell when you’ll get it back?",
 ]
-const messageNotes = [
-  "Look at the end of the second line. How much room is left after the period?",
-  "The flight number and gate fit in two lines in both faces. Compare the spacing around the numbers.",
-  "Read the time first. Notice how each drawing handles the short words around it.",
-  "The short message keeps the last two words together. Try the same sentence in the longer story.",
-  "Look for the minus sign and decimal point. Can you read the temperature and time in one glance?",
-  "Tom Thumb takes one fewer line here. Fido Six gives the wider m and w more room.",
-  "Look at the last word of the first line, then see where the two stops land.",
-  "Look for the number and its unit. Both stay together, with a different line break in each face.",
-  "There’s a whole note on this screen. Compare it with Tom Thumb and turn the page to see where the rest lands.",
-]
-export function Messages({ leaf }) {
-  const i = Number.isInteger(+leaf) && +leaf >= 1 && +leaf <= D.messages.length ? +leaf - 1 : 4
+
+export function Messages({ index: i }: { index: number }) {
   const text = D.messages[i]
-  const id = "85.m" + (i + 1)
+  const flight = i === 1
   const [show, expose] = useState(false)
   useLayoutEffect(() => expose(false), [i])
   const [graded, grade] = useState(true)
   return (
-    <section className="reader-layout earlier-reading">
+    <section className="reader-layout earlier-reading" aria-label="Message display">
       <div className="read-stage">
         <div className="folio">
-          <span>
-            <Id>{id}</Id> {messageNames[i]}
-          </span>
+          <span>{messageTitles[i]}</span>
           <span>64 × 32</span>
         </div>
-        <Compare id={id} text={text} graded={graded} />
-        <BookScreen text={text} id={id} graded={graded} show={show} />
+        <Compare key={text} text={text} graded={graded} />
+        <BookScreen text={text} graded={graded} show={show} />
         <div className="read-options">
           <button type="button" aria-expanded={show} onClick={() => expose(!show)}>
-            {show ? "Hide text" : "Show text"}
+            {show ? "Hide text" : flight ? "Check the gate" : "Show text"}
           </button>
           <Toggle label="Graded light" checked={graded} onChange={grade} />
         </div>
         {show && (
-          <div className="source-text">
-            <p>{text}</p>
-            <Tag face="I" />
-          </div>
+          <>
+            <div className="source-text">
+              <p>{text}</p>
+              <Tag face="I" />
+            </div>
+            {flight && <GateDetail graded={graded} />}
+            {i === 3 && <TextLink href={storyHref(2)}>Read Lost property</TextLink>}
+          </>
         )}
       </div>
       <aside className="reading-index">
         <h2>Everyday messages</h2>
-        <p>{messageNotes[i]}</p>
-        {i === 3 && <TextLink href="#read/88">Read Lost property</TextLink>}
+        <p>{prompts[i]}</p>
         <nav aria-label="Choose a message">
-          {messageNames.map((name, j) => (
-            <a
-              href={"#read/85/" + (j + 1)}
-              key={name}
-              aria-current={i === j ? "page" : undefined}
-              onClick={() => expose(false)}
-            >
-              <Id>{"85.m" + (j + 1)}</Id>
-              <span>{name}</span>
+          {messageOrder.map((j) => (
+            <a href={messageHref(j)} key={j} aria-current={i === j ? "page" : undefined}>
+              <span>{messageTitles[j]}</span>
               <ArrowRight size={17} />
             </a>
           ))}

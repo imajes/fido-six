@@ -1,0 +1,382 @@
+{
+  " ": {
+    "sample": "go now",
+    "note": "Cover the gap in “go now” and the two words run together. The reader can lend a little of that darkness to a long line, as long as the break stays clear."
+  },
+  "!": {
+    "sample": "Wait!",
+    "note": "A whole dark row separates the stroke from its dot. Without that pause, the end of “Wait!” could look like another letter."
+  },
+  "\"": {
+    "sample": "\"yes\"",
+    "note": "The two high strokes sit clear of the letters in “yes.” Keeping a gap between them makes each pair read as one quotation mark."
+  },
+  "#": {
+    "sample": "#garden",
+    "note": "In Tom Thumb the middle rows fill the width of the sign. Extending the bars past the uprights makes the four crossings visible."
+  },
+  "$": {
+    "sample": "$5 fare",
+    "note": "The little strokes above and below the curve tell you this is a price, even before you reach the 5."
+  },
+  "%": {
+    "sample": "25% off",
+    "note": "The corner dots need to stay clear of the slash. Dimmer steps give the diagonal a continuous path without joining all three parts."
+  },
+  "&": {
+    "sample": "R&D",
+    "note": "The dark spot at the top of the ampersand keeps its loop open. Two letters and a familiar knot are enough to read “R&D.”"
+  },
+  "'": {
+    "sample": "don't",
+    "note": "The small hook in “don’t” sits high on the line. A similar mark down at the foot of the letters would be a comma."
+  },
+  "(": {
+    "sample": "(warm)",
+    "note": "The curve opens toward the word. Both faces get that turn from a single step inward at each end."
+  },
+  ")": {
+    "sample": "(done)",
+    "note": "The gap beside the e keeps the closing curve from looking like part of the letter."
+  },
+  "*": {
+    "sample": "2*3=6",
+    "note": "Lowering the star puts its center level with the numbers on either side. It reads as a multiplication sign here."
+  },
+  "+": {
+    "sample": "2+3=5",
+    "note": "The plus in “2+3” keeps a short stroke above and below the bar. Even in a quick glance there’s a clear difference between adding and subtracting."
+  },
+  ",": {
+    "sample": "wait, now",
+    "note": "The comma is a period with somewhere to go. Dropping its tail below the line gives the pause in “wait, now” a different shape from a full stop."
+  },
+  "-": {
+    "sample": "wind-down",
+    "note": "The hyphen sits halfway up the letters, where you can read “wind-down” as a single thought."
+  },
+  ".": {
+    "sample": "done.",
+    "note": "A single dot on the baseline is enough to end “done.” Keeping the space above it empty is what lets you see it."
+  },
+  "/": {
+    "sample": "and/or",
+    "note": "The diagonal in “and/or” needs to cross a whole line of type. A step in the middle keeps it from looking like an upright separator."
+  },
+  "0": {
+    "sample": "Room 20",
+    "note": "You can check a room number in a glance if the zero has its own shape. Look at the two corners that cut across the oval."
+  },
+  "1": {
+    "sample": "11:15",
+    "note": "The flag at the top of the 1 points left. I gave it a small foot as well, so the time doesn’t dissolve into a row of straight sticks."
+  },
+  "2": {
+    "sample": "2nd floor",
+    "note": "The top of the 2 turns into a diagonal, then lands on a flat bar. A flat finish keeps the number from looking like a question mark."
+  },
+  "3": {
+    "sample": "3 wishes",
+    "note": "Two dim corners round off the 3. The openings on its left are what keep it from turning into an 8."
+  },
+  "4": {
+    "sample": "4 chairs",
+    "note": "The open top breaks up the heavy middle of the 4. Look for the bar running across to the tall stroke on the right."
+  },
+  "5": {
+    "sample": "5 songs",
+    "note": "The straight top and left corner make a square start. A softer dot brings the 5 around into a curve, a useful difference from an S."
+  },
+  "6": {
+    "sample": "Gate 69",
+    "note": "The bowl of 6 closes on the left. In gate G9 the wider G leaves an opening beside the bar, so a missed dot needn’t send you to gate 69."
+  },
+  "7": {
+    "sample": "7 days",
+    "note": "The diagonal on the 7 waits an extra beat before stepping left. That keeps its foot from looking like the vertical stroke of a 1."
+  },
+  "8": {
+    "sample": "8 bells",
+    "note": "The 8 narrows to one bright dot at the waist. Two small loops are easier to pick out than one bright rectangle."
+  },
+  "9": {
+    "sample": "G9",
+    "note": "The stem falls away from the loop on the right. A short inward turn at the bottom gives the 9 a different ending from a straight-backed q."
+  },
+  ":": {
+    "sample": "11:15",
+    "note": "Two dots mark the split between hours and minutes. Keeping them off the baseline helps the lower one stay distinct from a decimal point."
+  },
+  ";": {
+    "sample": "yes; maybe",
+    "note": "The lower dot grows a tail below the line. You can tell it from a colon without needing any more room between words."
+  },
+  "<": {
+    "sample": "x<5",
+    "note": "The point has a whole row to itself. That makes the smaller side of the comparison easy to find."
+  },
+  "=": {
+    "sample": "x=5",
+    "note": "A dark row runs all the way between the bars. Close that gap and the equals sign would look like a single heavy dash."
+  },
+  ">": {
+    "sample": "x>5",
+    "note": "In “x>5” both arms come to a single point beside the 5. Leaving space above and below that point makes the direction unmistakable."
+  },
+  "?": {
+    "sample": "Ready?",
+    "note": "A gap under the hook gives the final dot room. It’s the difference between asking “Ready?” and ending on a 2."
+  },
+  "@": {
+    "sample": "me@home",
+    "note": "The little mark inside the ring needs space on every side. A wider loop makes it much easier to find the @ in an address."
+  },
+  "A": {
+    "sample": "Atlas",
+    "note": "Tom Thumb balances the A on a single dot. A broader top in “Atlas” leaves a larger opening above the bar, so you can still see daylight through it."
+  },
+  "B": {
+    "sample": "Baker",
+    "note": "Giving the lower half of the B in “Baker” more room keeps its two bowls distinct. The smaller one sits on top."
+  },
+  "C": {
+    "sample": "Cedar",
+    "note": "A C needs a good opening. Both faces keep the entire right side of the curve open in “Cedar,” even beside the smaller e."
+  },
+  "D": {
+    "sample": "Delta",
+    "note": "The straight back and curved front of the D in “Delta” frame a wide patch of darkness. You can see which way it faces at a glance."
+  },
+  "E": {
+    "sample": "Evening",
+    "note": "Three equally bright bars can blur into a block. The middle one fades at the tip, just enough to break up the E in “Evening.”"
+  },
+  "F": {
+    "sample": "Friday",
+    "note": "Shortening the middle arm gives the r in “Friday” somewhere to tuck in. The two letters sit closer without touching."
+  },
+  "G": {
+    "sample": "G9",
+    "note": "Is that gate G9 or 69? Only one dot separates Tom Thumb’s G and 6. The opening beside Fido’s crossbar makes a second, larger clue."
+  },
+  "H": {
+    "sample": "Home",
+    "note": "The bridge across the H in “Home” is one bright row in both faces. Leave the space above and below it dark and the two uprights stay distinct."
+  },
+  "I": {
+    "sample": "I'll",
+    "note": "The two bars on I give it a top and a bottom. In “I’ll” the lowercase l’s beside it only turn at the foot."
+  },
+  "J": {
+    "sample": "June",
+    "note": "A dim dot at the top of “June” hints at the cap of the J. It gives your eye a place to start before following the long stroke down into the hook."
+  },
+  "K": {
+    "sample": "Kite",
+    "note": "The K in “Kite” needs room to open out. Pulling the tips away from the stem makes the diagonals easier to follow through the join."
+  },
+  "L": {
+    "sample": "Lake",
+    "note": "At the foot of the L in “Lake,” the last dot fades. The corner still reads clearly without reaching too far into the a."
+  },
+  "M": {
+    "sample": "Monday",
+    "note": "The middle of Tom Thumb’s M fills in quickly. In “Monday” the extra room lets two faint slopes meet at a low point between the uprights."
+  },
+  "N": {
+    "sample": "North",
+    "note": "In “North” you can follow the diagonal from one stem to the other. The two softer steps keep the middle from filling in like a heavy H."
+  },
+  "O": {
+    "sample": "O or 0",
+    "note": "Which one is a zero? The letter O is round and symmetrical. The zero cuts across opposite corners."
+  },
+  "P": {
+    "sample": "Purple",
+    "note": "The opening at the top of the P in “Purple” is big enough to keep its shape when the dots glow. The space below the bowl stays empty."
+  },
+  "Q": {
+    "sample": "FAQ",
+    "note": "Without a tail, the last letter of “FAQ” could pass for an O. The extra dot below the line is a small but decisive clue."
+  },
+  "R": {
+    "sample": "River",
+    "note": "One diagonal leg separates the R in “River” from a P. A little extra width lets it step away from the upright."
+  },
+  "S": {
+    "sample": "Sunday",
+    "note": "The two ends of the S in “Sunday” point in opposite directions. Spreading the middle turn over two dots makes that change of direction visible."
+  },
+  "T": {
+    "sample": "Train",
+    "note": "The T is the same in both faces. In Fido Six the r slips under the end of the crossbar, closing up the gap at the start of “Train.”"
+  },
+  "U": {
+    "sample": "Under",
+    "note": "The curve at the bottom of “Under” has room for a flat stretch. That keeps the U from tapering to a V."
+  },
+  "V": {
+    "sample": "Video",
+    "note": "The two sides of the V in “Video” fade slightly just before they turn inward. They meet at one bright point."
+  },
+  "W": {
+    "sample": "Winter",
+    "note": "A little daylight between the two low points makes the W in “Winter” read as a pair of valleys. In Tom Thumb the middle is nearly solid."
+  },
+  "X": {
+    "sample": "X-ray",
+    "note": "Watch the four arms of the X in “X-ray.” Each has room to slant inward before they meet at one dot."
+  },
+  "Y": {
+    "sample": "Yellow",
+    "note": "The Y in “Yellow” already has a clear fork in Tom Thumb. The same shape works here, with the stem directly under the join."
+  },
+  "Z": {
+    "sample": "Zero",
+    "note": "One dim dot helps the eye cross from the top right to the bottom left of the Z in “Zero.” The full bars keep both ends firmly on the line."
+  },
+  "[": {
+    "sample": "[draft]",
+    "note": "The short bars point into the brackets. A sharp corner tells you this is the start of a bracketed word, even beside a round letter."
+  },
+  "\\": {
+    "sample": "C:\\temp",
+    "note": "Here the slash runs down to the right. Extending it to the full height of a capital makes the direction clear beside the colon."
+  },
+  "]": {
+    "sample": "note[2]",
+    "note": "The cap and foot of the closing bracket reach back toward the 2. A narrow bracket leaves more room for the number inside."
+  },
+  "^": {
+    "sample": "x^2",
+    "note": "The point sits high above the line. That leaves the space underneath open, an extra clue that the caret belongs with the exponent."
+  },
+  "_": {
+    "sample": "first_name",
+    "note": "The line runs below the letters. In “first_name” it connects the words without touching the feet of the t and n."
+  },
+  "`": {
+    "sample": "`code`",
+    "note": "The tip bends the other way from an apostrophe. It’s a small difference that matters when you’re marking up code."
+  },
+  "a": {
+    "sample": "calm",
+    "note": "Look at the bottom left of the a in “calm.” Leaving one dot dark lets the curve turn into the stem instead of sitting on a flat shelf."
+  },
+  "b": {
+    "sample": "brisk",
+    "note": "The bowl in “brisk” starts lower. That leaves a longer stem above it, so you can spot which way the b faces before you’ve read the rest of the word."
+  },
+  "c": {
+    "sample": "cocoa",
+    "note": "In “cocoa” a c keeps turning into an o and back again. Dimming the two tips keeps the mouth of the c open when the dots glow."
+  },
+  "d": {
+    "sample": "adore",
+    "note": "The stem of the d rises above the a in “adore.” Starting the bowl lower makes that difference easier to catch."
+  },
+  "e": {
+    "sample": "cello",
+    "note": "The middle bar tells the e from the c in “cello.” I kept Tom Thumb’s shape and took a little light off the top corner."
+  },
+  "f": {
+    "sample": "coffee",
+    "note": "The faint dot on the left gives each f in “coffee” a foot. At full brightness it would compete with the crossbar."
+  },
+  "g": {
+    "sample": "signal",
+    "note": "The small hook under the g in “signal” is easy to lose against the next line. When there’s room, the whole letter drops to show it."
+  },
+  "h": {
+    "sample": "hush",
+    "note": "Cover the tall part of either h in “hush” and you’re close to an n. The low shoulder leaves that little bit of height to do its job."
+  },
+  "i": {
+    "sample": "ink",
+    "note": "A dot and a stem can do the job of an i. Giving the i less room puts the letters of “ink” close enough to read as a word."
+  },
+  "j": {
+    "sample": "jolly",
+    "note": "The tail in “jolly” curls left under the dot. That curl is what keeps a low j from passing for an i."
+  },
+  "k": {
+    "sample": "skate",
+    "note": "Where the arms of the k meet in “skate,” a softer dot keeps the joint from turning into a bright square."
+  },
+  "l": {
+    "sample": "milk",
+    "note": "Follow the i and l in “milk” down to the line. The i stops. The l turns right, so you have a second clue even if you miss the dot."
+  },
+  "m": {
+    "sample": "murmur",
+    "note": "In Tom Thumb the tops of the m’s in “murmur” fill in. Here there’s a clear path up between each pair of stems, so the two arches survive at reading size."
+  },
+  "n": {
+    "sample": "noon",
+    "note": "The n’s sit a little lower than the o’s in “noon.” A faint corner suggests the turn of each shoulder without filling it in."
+  },
+  "o": {
+    "sample": "moon",
+    "note": "The double o in “moon” is a good reason to leave a shape alone. Tom Thumb already gets two open rings from very few dots."
+  },
+  "p": {
+    "sample": "paper",
+    "note": "The loop of the p closes early in “paper.” That leaves a long stroke below it, even when the next line keeps the p from dropping."
+  },
+  "q": {
+    "sample": "quiet",
+    "note": "The little kick to the right helps the q in “quiet” stand apart from the u. It can dip another row when there’s space below."
+  },
+  "r": {
+    "sample": "rerun",
+    "note": "Watch the tip of each r in “rerun.” The one against the u dims to give the two letters a little breathing room."
+  },
+  "s": {
+    "sample": "socks",
+    "note": "Two dimmer dots take the weight out of the middle of each s in “socks.” Follow the change of direction through that bend."
+  },
+  "t": {
+    "sample": "little",
+    "note": "In “little” the t’s are the same height as the l’s. A short crossbar and a turned foot tell them apart. Try taking those details away."
+  },
+  "u": {
+    "sample": "under",
+    "note": "The bottom stroke of the u in “under” runs a little past the right stem. It gives the u a flat landing beside the arch of the n."
+  },
+  "v": {
+    "sample": "value",
+    "note": "The v and u in “value” are the same height. One comes to a point and the other lands flat. That’s enough to tell them apart."
+  },
+  "w": {
+    "sample": "woven",
+    "note": "A little more space lets the w dip in the middle. Compare its two low points with the single point of the v later in “woven.”"
+  },
+  "x": {
+    "sample": "extra",
+    "note": "Two diagonals have to pass through the middle of the x in “extra.” Dimming opposite corners lets you trace them across the junction."
+  },
+  "y": {
+    "sample": "yellow",
+    "note": "Follow the right stroke of the y in “yellow” past the fork. Its low, leftward tail keeps it from looking like a u."
+  },
+  "z": {
+    "sample": "fizz",
+    "note": "The diagonal in each z has to cross a very small space. One dimmer step keeps the two z’s in “fizz” from turning into solid blocks."
+  },
+  "{": {
+    "sample": "{yes}",
+    "note": "The left brace bends twice. Its waist points away from the text, so it can’t be mistaken for the smooth curve of a parenthesis."
+  },
+  "|": {
+    "sample": "tea|coffee",
+    "note": "A continuous stroke separates the choices. Tom Thumb leaves a gap in the middle that can look like two marks from across the room."
+  },
+  "}": {
+    "sample": "{done}",
+    "note": "The middle of the brace points out to the right. Keeping that little turn saves it from looking like a plain closing bracket."
+  },
+  "~": {
+    "sample": "~5 min",
+    "note": "Moving the wave down beside the 5 keeps it attached to the estimate. High up, it could look like an accent on the next letter."
+  }
+}

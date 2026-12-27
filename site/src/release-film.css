@@ -78,11 +78,6 @@
   color: var(--muted);
   min-height: 38px;
 }
-.film-id {
-  margin-right: 8px;
-  color: var(--clay);
-  font: 550 13px/1.2 var(--mono);
-}
 .film-duration {
   margin-left: 3px;
   font-variant-numeric: tabular-nums;
@@ -185,10 +180,6 @@
 @media (max-width: 495px) {
   .film-duration {
     display: none;
-  }
-  .film-id {
-    font-size: 12px;
-    margin-right: 4px;
   }
   .film-stage {
     border-radius: 10px;

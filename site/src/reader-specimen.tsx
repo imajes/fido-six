@@ -1,6 +1,8 @@
 import { useState, type KeyboardEvent } from "react"
 import { D, type Face, type Mask } from "./type"
-import { Id } from "./elements"
+import { ContextualSpecimen } from "./contextual-specimen"
+import { glyphNote } from "./glyph-notes-public"
+import { WordDetail } from "./word-detail"
 
 const chars = Array.from({ length: 95 }, (_, i) => String.fromCharCode(i + 32))
 const groups = [
@@ -87,28 +89,30 @@ function Drawing({ title, mask, code, other = false }: { title: string; mask: Ma
   )
 }
 
-function description(c: string) {
-  if (c === "r")
-    return "The first r in “rerun” keeps a bright tip. The second softens at 3C before u. The same thing happens before b, h, k, l, m, p, t and w."
-  if (c === "f") return "Look at 5A. The faint dot gives the f a foot without making the letter any wider."
-  if (c === "i")
-    return "The i in “wig” gives back two columns. The w uses one of them. The whole word is one column shorter."
-  if (c === "w")
-    return "In “wig” the w has an extra column to separate its two valleys. The narrower i still saves a column across the word."
-  if (c === " ")
-    return "These are the starting widths. The reader can share a little spare room between the spaces on a line."
-  if ("gjpqy".includes(c))
-    return "If the line below is clear, the reader moves this entire letter down one pixel. Its outline stays the same."
-  const diff = D.fonts.TT[c][0] - glyph(c)[0]
-  if (!diff) return "Both faces give this character the same width. Compare the positions and brightness of the dots."
-  const difference = Math.abs(diff)
-  const unit = difference === 1 ? "column" : "columns"
-  const direction = diff > 0 ? "fewer" : "more"
-  return "Fido Six uses " + difference + " " + direction + " " + unit + " for this character."
+function showContext(id: string) {
+  const heading = document.getElementById(id)
+  heading?.focus({ preventScroll: true })
+  heading?.scrollIntoView({ block: "start" })
 }
 
-export function ReaderSpecimen() {
-  const [selected, select] = useState("i")
+export function specimenLetter(path: string) {
+  try {
+    const char = decodeURIComponent(path.split("/")[1] ?? "")
+    return chars.includes(char) ? char : "t"
+  } catch {
+    return "t"
+  }
+}
+
+export function ReaderSpecimen({ initial = "t" }: { initial?: string }) {
+  const [selected, setSelected] = useState(initial)
+  const select = (char: string) => {
+    setSelected(char)
+    // Copying the address should bring a reader back to this drawing.
+    // Arrowing across the grid must not fill the browser’s back stack.
+    window.history.replaceState(null, "", "#specimen/" + encodeURIComponent(char))
+  }
+  const hasContext = (char: string) => char === "r" || D.placement.includes(char)
   const code = "U+" + selected.charCodeAt(0).toString(16).padStart(4, "0").toUpperCase()
   const navigation = (event: KeyboardEvent<HTMLButtonElement>) => {
     const here = ordered.indexOf(selected)
@@ -125,12 +129,15 @@ export function ReaderSpecimen() {
     <section id="specimen" className="wrap public-specimen" aria-labelledby="spec-title">
       <header className="section-top">
         <div>
-          <div className="kicker">
-            <Id>129</Id> Type specimen
-          </div>
-          <h2 id="spec-title">All 95 characters</h2>
+          <div className="kicker">Type specimen</div>
+          <h1 id="spec-title">All 95 characters</h1>
         </div>
-        <p>Pick a character to see it beside Tom Thumb. Each square shows six rows at the same scale.</p>
+        <div>
+          <p>Pick a character to see it beside Tom Thumb. The six marked letters also change in context.</p>
+          <a className="spec-jump" href="#specimen/context">
+            See contextual forms <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </header>
       <div className="spec-content">
         <div className="spec-groups">
@@ -145,8 +152,9 @@ export function ReaderSpecimen() {
                     key={c}
                     aria-pressed={c === selected}
                     tabIndex={c === selected ? 0 : -1}
-                    aria-label={"Inspect " + name(c)}
-                    title={name(c)}
+                    data-context={hasContext(c) || undefined}
+                    aria-label={"Inspect " + name(c) + (hasContext(c) ? ", has contextual forms" : "")}
+                    title={name(c) + (hasContext(c) ? " · contextual forms" : "")}
                     onKeyDown={navigation}
                     onClick={() => select(c)}
                   >
@@ -160,19 +168,30 @@ export function ReaderSpecimen() {
         <div className="spec-inspect" aria-live="polite" aria-atomic="true">
           <div className="spec-key">
             <h3>{name(selected)}</h3>
-            <span>#129 · {code}</span>
+            <span>{code}</span>
           </div>
           <div className="spec-drawings">
-            <Drawing title={selected === "r" ? "Fido Six · r·2" : "Fido Six"} mask={glyph(selected)} code={code} />
-            {selected === "r" && <Drawing title="Fido Six · r·3" mask={forms.ru} code={code} />}
+            <Drawing title={selected === "r" ? "Fido Six · usual r" : "Fido Six"} mask={glyph(selected)} code={code} />
+            {selected === "r" && <Drawing title="Fido Six · softer tip" mask={forms.ru} code={code} />}
             <Drawing title="Tom Thumb" mask={D.fonts.TT[selected]} code={code} other />
           </div>
-          <p>{description(selected)}</p>
+          <p>{glyphNote(selected)}</p>
+          <WordDetail char={selected} />
+          {hasContext(selected) && (
+            <button
+              type="button"
+              className="spec-jump"
+              onClick={() => showContext(selected === "r" ? "context-r" : "context-" + selected)}
+            >
+              See both forms of {selected} <span aria-hidden="true">↓</span>
+            </button>
+          )}
           <div className="spec-keyline">
             Shaded columns show the advance, including space after the ink. The coral line marks the baseline.
           </div>
         </div>
       </div>
+      <ContextualSpecimen />
     </section>
   )
 }
