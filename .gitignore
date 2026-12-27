@@ -1,0 +1,22 @@
+# Local working files
+.DS_Store
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+
+# Builds, dependencies and local tooling
+node_modules/
+site/dist/
+site/.build-*/
+site/.test-*/
+.workspaces/
+.beads/
+.beads.gate.lock
+.private/
+.workshop/
+*.log
+
+# Local render from the README
+/fido-six.webp
