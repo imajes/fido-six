@@ -8,6 +8,7 @@ const run = mkdtempSync(resolve(".test-"))
 const outfile = resolve(run, "reader.mjs")
 try {
   await build({
+    loader: { ".md": "text" },
     entryPoints: ["test/reader.tsx"],
     outfile,
     bundle: true,

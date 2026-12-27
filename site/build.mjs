@@ -47,6 +47,7 @@ const ofl = read("../OFL.txt")
 const mit = read("../MIT.txt")
 const banner = "/*! Fido Six · imajes · font data\n" + ofl + "\nRenderer and layout code\n" + mit + "*/"
 const result = await build({
+  loader: { ".md": "text" },
   entryPoints: ["src/audience.tsx"],
   banner: { js: banner },
   bundle: true,

@@ -4,7 +4,9 @@ import { wordCrop } from "./word-detail"
 import { composeReading } from "./layout"
 import { BookScreen } from "./flow"
 import { MenuRow } from "./elements"
-import credit from "./thanks.json"
+import type { ReactNode } from "react"
+import essay from "../About.md"
+import { Sample } from "./contextual-specimen"
 
 type Ink = { cells: number[]; width: number }
 
@@ -41,7 +43,7 @@ export function tightWord(word: string): Ink {
   return { cells: next, width: 3 * word.length }
 }
 
-function ThreeWords() {
+function ThreeWords({ caption }: { caption: ReactNode }) {
   return (
     <figure className="essay-proof">
       <div className="essay-comparison">
@@ -59,10 +61,7 @@ function ThreeWords() {
           </div>
         ))}
       </div>
-      <figcaption>
-        The middle row is my experiment. I took the space out after each letter. Look at what happens between the b and
-        the e.
-      </figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   )
 }
@@ -81,7 +80,7 @@ export function coffee(light: number): Ink {
   return sample
 }
 
-function Coffee() {
+function Coffee({ caption }: { caption: ReactNode }) {
   const [level, set] = useState(1)
   return (
     <figure className="essay-proof essay-coffee">
@@ -93,9 +92,7 @@ function Coffee() {
         />
       </div>
       <figcaption>
-        <span>
-          Just the foot of each <i>f</i> changes.
-        </span>
+        <span>{caption}</span>
         <MenuRow
           label="Light at the foot of each f"
           selected={level}
@@ -111,99 +108,141 @@ function Coffee() {
   )
 }
 
+// Backticks in the essay set short examples using the reader's own spacing and light.
+function InlineWord({ word }: { word: string }) {
+  if (!/^[A-Za-z]{1,10}$/.test(word)) return <code>{word}</code>
+  const sample = wordCrop("I", word)
+  return (
+    <span className="essay-inline" style={{ width: sample.width * 0.17 + "em" }}>
+      <Word sample={sample} label={word} columns={sample.width} />
+    </span>
+  )
+}
+
+function inline(text: string) {
+  return text
+    .split(/(\x60[^\x60]+\x60|\*[^*]+\*|\[[^\]]+\]\((?:https:\/\/|#|\.\/notices\.txt)[^\s)]*\))/g)
+    .map((part, i) => {
+      if (i % 2 === 0) return part
+      if (part.startsWith("*")) return <em key={i}>{part.slice(1, -1)}</em>
+      if (part.startsWith("[")) {
+        const cut = part.indexOf("](")
+        return (
+          <a key={i} href={part.slice(cut + 2, -1)} rel="noreferrer">
+            {part.slice(1, cut)}
+          </a>
+        )
+      }
+      return <InlineWord key={i} word={part.slice(1, -1)} />
+    })
+}
+
+// Crop to the lit bounds so the cap spans exactly two lines, including a narrow I.
+function Initial({ letter }: { letter: string }) {
+  const dots = wordCrop("I", letter).cells.flatMap((level, i) =>
+    level ? [{ x: i % 64, y: Math.floor(i / 64), level }] : [],
+  )
+  const xs = dots.map((d) => d.x),
+    ys = dots.map((d) => d.y)
+  const x = Math.min(...xs),
+    y = Math.min(...ys)
+  const w = Math.max(...xs) - x + 1,
+    h = Math.max(...ys) - y + 1
+  return (
+    <span className="essay-cap" style={{ aspectRatio: w / h }}>
+      {letter}
+      <svg aria-hidden="true" viewBox={[x, y, w, h].join(" ")}>
+        {dots.map((d) => (
+          <circle
+            key={d.y * 64 + d.x}
+            cx={d.x + 0.5}
+            cy={d.y + 0.5}
+            r=".425"
+            fill="currentColor"
+            opacity={d.level / 3}
+          />
+        ))}
+      </svg>
+    </span>
+  )
+}
+
+function paragraphs(source: string, narrative = false) {
+  const blocks = source.trim().split(/\r?\n\s*\r?\n/)
+  const result: ReactNode[] = []
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i]
+    if (block === "---") result.push(<hr key={i} />)
+    else if (block.startsWith("> ")) result.push(<blockquote key={i}>{inline(block.slice(2))}</blockquote>)
+    else if (block.startsWith("<!--")) {
+      if (
+        ![
+          "<!-- wig and bead -->",
+          "<!-- coffee -->",
+          "<!-- Home display -->",
+          "<!-- rerun -->",
+          "<!-- baseline -->",
+        ].includes(block)
+      )
+        continue
+      const caption = inline(blocks[++i] ?? "")
+      if (block === "<!-- wig and bead -->") result.push(<ThreeWords key={i} caption={caption} />)
+      else if (block === "<!-- coffee -->") result.push(<Coffee key={i} caption={caption} />)
+      else if (block === "<!-- Home display -->")
+        result.push(
+          <figure key={i} className="essay-home">
+            <BookScreen face="I" text={D.messages[2]} graded show />
+            <figcaption>{caption}</figcaption>
+          </figure>,
+        )
+      else
+        result.push(
+          <figure key={i} className="essay-context">
+            <div>
+              {block === "<!-- rerun -->" ? (
+                <Sample text="rerun" />
+              ) : (
+                <>
+                  <Sample text="game kicks off at noon" />
+                  <Sample text="game kicks off Friday at noon" />
+                </>
+              )}
+            </div>
+            <figcaption>{caption}</figcaption>
+          </figure>,
+        )
+    } else if (narrative && (i === 0 || blocks[i - 1] === "---") && /^[A-Z]/.test(block)) {
+      result.push(
+        <p key={i}>
+          <Initial letter={block[0]} />
+          {inline(block.slice(1))}
+        </p>,
+      )
+    } else result.push(<p key={i}>{inline(block)}</p>)
+  }
+  return result
+}
+
 export function About() {
+  const [story, ...sections] = essay.trim().split(/^## /m)
+  const [title, date, ...body] = story.split(/\r?\n\s*\r?\n/)
   return (
     <article className="wrap type-story" aria-labelledby="about-heading" id="about">
       <header>
         <div className="kicker">About Fido Six</div>
-        <h1 id="about-heading">
-          The <i>i</i> in <i>wig</i>
-        </h1>
-        <p className="essay-date">
-          By imajes <span>·</span> December 2026
-        </p>
+        <h1 id="about-heading">{inline(title.replace(/^# /, ""))}</h1>
+        <p className="essay-date">{date}</p>
       </header>
-      <p>
-        I have a Tidbyt on my desk. It’s called fido and it runs Tronbyt. Quite a lot of what I have on there is for the
-        very good reason that it looks pretty. I can happily watch a little pixelated log burn for ages.
-      </p>
-      <p>I’d quite like to be able to finish reading a sentence of the news, though.</p>
-      <p>My plan was to slow the scroll down a bit. That was pretty much the extent of the plan.</p>
-      <p>
-        Then I got stuck on the <i>i</i> in <i>wig</i>.
-      </p>
-      <p>
-        In Tom Thumb, the <i>i</i> gets just as much room as the <i>w</i>. Four columns apiece. One of those columns is
-        the space after the letter, which, when you’ve only got 64 to play with, seems quite an extravagance. I wondered
-        how much of it I could get away with losing.
-      </p>
-      <ThreeWords />
-      <p>
-        Well, that depends on the letter. It also depends on what’s next to it. I could take two columns back from the{" "}
-        <i>i</i> and give one to the <i>w</i>. I liked the wider <i>w</i>, and <i>wig</i> was still a column shorter.
-      </p>
-      <p>
-        I kept asking to see the word <i>balcony</i>. You can spend ages looking at an enormous drawing of a letter on a
-        Mac and be quite pleased with it. Put it on the display between two other letters and it sticks out like a sore
-        thumb.
-      </p>
-      <p>
-        By Christmas I had a webcam pointed at the thing, bits of tape on the desk so I could line it all up again, and
-        at one point all the lights in the room turned off. I was curious how much of a difference it would make if I
-        could turn a single dot down a bit.
-      </p>
-      <Coffee />
-      <p>
-        That little dot on the bottom left of the <i>f</i> took some explaining. It didn’t save any space. I just
-        thought it made the letter look more like an <i>f</i>.
-      </p>
-      <p>
-        Somewhere in all of this, a few hacks had turned into a typeface. I called it Fido Six. You’ve met fido. Six is
-        how many rows I had to draw in.
-      </p>
-      <p>
-        What I wanted was to glance over from my desk, pick up a line of text and find my way to the next one without
-        having to stop and decipher it. Sometimes that meant giving a word a bit more room. Sometimes it meant leaving a
-        whole line alone.
-      </p>
-      <figure className="essay-home">
-        <BookScreen face="I" text={D.messages[2]} graded show />
-        <figcaption>
-          <a href="#read/messages/home">Read the same message in both faces</a>
-        </figcaption>
-      </figure>
-      <p>
-        I spent all that time trying to get another line onto the display. One of my favorite things to do with it is
-        leave it blank.
-      </p>
-      <section className="essay-credit">
-        <h2>{credit.title}</h2>
-        <p>
-          {credit.story} I still think Tom Thumb wins on <a href="#read/messages/two-stops">the late train</a>.
-        </p>
-        <p>{credit.thanks}</p>
-        <p>
-          <a href={credit.link} rel="noreferrer">
-            Robey’s account of how Tom Thumb came to be
-          </a>{" "}
-          is well worth a read.
-        </p>
-      </section>
-      <section className="essay-colophon">
-        <h2>Colophon</h2>
-        <p>
-          Fido Six is a bitmap typeface by imajes for 64 × 32 LED displays. I worked with Codex on the drawings, the
-          Pixlet renderer and the tools I used to compare them. The <a href="#specimen">specimen</a> shows all 95
-          printable ASCII characters and <a href="#specimen/context">the letters that change in context</a>.
-        </p>
-        <p>
-          The headings on this site are set in DM Serif Display and the text in Karla. The dots, including the lettering
-          at the top of the page, are Fido Six.
-        </p>
-        <p>
-          <a href="#pixlet">Get the font and example code</a> · <a href="./notices.txt">Credits and licenses</a>
-        </p>
-      </section>
+      {paragraphs(body.join("\n\n"), true)}
+      {sections.map((section) => {
+        const [heading, ...rest] = section.split(/\r?\n/)
+        return (
+          <section key={heading} className={heading === "Colophon" ? "essay-colophon" : "essay-credit"}>
+            <h2>{heading}</h2>
+            {paragraphs(rest.join("\n"))}
+          </section>
+        )
+      })}
     </article>
   )
 }

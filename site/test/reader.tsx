@@ -105,8 +105,12 @@ assert(tester.includes("Fido Six. Page 1. The train is late. / I'll call Jill at
 assert(tester.includes("Tom Thumb. Page 1. The train is late. / I'll call Jill / at 11."))
 assert(tester.includes("Adaptive descenders") && tester.includes("Graded light") && tester.includes("Contextual r"))
 const about = visit("#about")
+assert.equal(about.split('class="essay-cap"').length - 1, 3)
+assert(about.includes("<em>very good reason</em>") && about.includes('aria-label="balcony"'))
+assert(about.includes('data-placement="lowered"') && about.includes('data-placement="ink"'))
+assert(about.includes('aria-label="rerun"') && !about.includes("<!-- coffee -->"))
 assert(about.includes('aria-current="page">About') && about.includes("Colophon"))
-assert(about.includes("The middle row") && about.includes('href="#read/messages/home"'))
+assert(about.includes("<em>Fig. 1. Spacing.</em> The middle row was my experiment.") && about.includes('href="#read/messages/home"'))
 for (const word of ["wig", "bead"]) {
   const stock = wordCrop("TT", word)
   assert.deepEqual(tightWord(word).cells.filter(Boolean), stock.cells.filter(Boolean))

@@ -1,9 +1,9 @@
 .wrap.type-story {
-  width: min(710px, 88vw);
+  width: min(674px, 88vw);
   margin-inline: auto;
   padding: clamp(32px, 5vw, 74px) 0 clamp(50px, 6vw, 84px);
-  font-size: clamp(19px, 1.6vw, 22px);
-  line-height: 1.55;
+  font-size: clamp(17px, 1.45vw, 19px);
+  line-height: 1.63;
 }
 .type-story header {
   margin-bottom: 30px;
@@ -19,16 +19,12 @@
 }
 .type-story p {
   margin-block: 0.84em;
-  font-weight: 390;
+  font-weight: 325;
   color: var(--ink);
 }
 .type-story .essay-date {
   color: var(--muted);
   font: 500 16px/1.4 var(--sans);
-}
-.essay-date span {
-  margin-inline: 5px;
-  color: var(--green);
 }
 .type-story a,
 .film-byline a.film-author {
@@ -41,18 +37,97 @@
 .film-byline a.film-author:hover {
   color: var(--ink);
 }
-.type-story i {
-  font-family: var(--serif);
-  font-style: italic;
+
+.essay-inline {
+  display: inline-block;
+  margin-inline: 0.14em;
+  vertical-align: -0.39em;
+  line-height: 0;
+}
+.essay-inline svg {
+  display: block;
+  width: 100%;
+  height: 1.36em;
+}
+.type-story :is(p, figcaption) .essay-inline {
+  font-size: 1.2em;
+  margin-inline: 0.12em;
+  height: 1em;
+  vertical-align: -0.21em;
+}
+.type-story :is(p, figcaption) .essay-inline svg {
+  position: relative;
+  top: -0.18em;
+}
+/* Match the prose samples even though captions use smaller Karla. */
+.type-story figcaption .essay-inline {
+  font-size: clamp(20.4px, 1.74vw, 22.8px);
+  height: 0.85em;
+  vertical-align: -0.29em;
+}
+.type-story figcaption .essay-inline svg {
+  top: -0.36em;
+}
+.type-story h1 .essay-inline {
+  margin-inline: 0.07em;
+}
+.essay-cap {
+  position: relative;
+  float: left;
+  height: 2.34em;
+  margin: 0.44em 0.45em 0.42em 0;
+  color: transparent;
+  user-select: text;
+}
+.essay-cap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--green);
+}
+.type-story hr {
+  width: 2.25em;
+  height: 0.5em;
+  border: 0;
+  margin: 2.35em auto;
+  background: radial-gradient(circle, var(--green) 0 2px, transparent 2.5px) center / 33.333% 100% repeat-x;
+}
+.type-story blockquote {
+  margin: 1.55em 0;
+  padding-left: 1em;
+  border-left: 2px solid var(--green);
+  font-size: clamp(22px, 2vw, 26px);
+  font-weight: 300;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.essay-context > div {
+  display: flex;
+  gap: 5%;
+  justify-content: center;
+  background: #10181c;
+  border-radius: 10px;
+  padding: 4%;
+}
+.type-story .essay-context figcaption {
+  text-wrap: balance;
+  line-height: 2;
+}
+.essay-context > div > svg {
+  width: 47%;
+  min-width: 0;
 }
 .type-story figure {
-  margin-block: 1.45em;
+  margin-inline: 0;
+  margin-block: 1.45em 1.9em;
 }
 .type-story figcaption {
+  text-align: left;
   margin-top: 10px;
   color: var(--muted);
-  font-size: 16px;
-  line-height: 1.4;
+  font-size: 14px;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 .essay-comparison,
@@ -107,11 +182,14 @@
   min-width: 56px;
 }
 .type-story figure.essay-home {
+  margin-block: 1.75em 2.2em;
+}
+.essay-home > :first-child {
   width: min(92%, 480px);
-  margin: 1.75em auto;
+  margin-inline: auto;
+  display: block;
 }
 .essay-home figcaption {
-  text-align: center;
   margin-top: 16px;
 }
 .essay-credit,

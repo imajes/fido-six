@@ -17,7 +17,7 @@ const notices = ["game kicks off", "jazz band starts", "park tours start", "quiz
 
 // Crop only the empty margins of the actual composed page. The letter's y position,
 // its brightness and the space underneath it all come from the same painted grid.
-function Sample({ text, pair }: { text: string; pair?: string }) {
+export function Sample({ text, pair }: { text: string; pair?: string }) {
   const reading = composeReading("I", text)
   const first = reading.pages[0][0]
   const rerun = text === "rerun"
