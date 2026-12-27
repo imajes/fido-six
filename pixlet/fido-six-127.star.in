@@ -1,6 +1,6 @@
 @@LICENSE_HEADER@@
 
-"""Fido Six #127: a small editable stock-Pixlet example."""
+"""Fido Six: a small editable stock-Pixlet example."""
 load("render.star", "render")
 load("schema.star", "schema")
 
@@ -222,14 +222,24 @@ def active_rows(text, width = 64):
             row, cost = found
             previous, tail = best[j]
             last = words[j - 1].lower()
-            free = width + ACTIVE_BEARINGS[words[j - 1][-1]][1] - row[3]
+            reach = row[3] - ACTIVE_BEARINGS[words[j - 1][-1]][1]
+            free = width - reach
             cost += free * free // (5 if j == n else 2 if last[-1] in ".?!" else 1)
             if i + 1 == j and n > 1:
-                cost += 5200 if j == n else 1500
+                if j < n:
+                    cost += 1500
+                elif 5 * reach <= 2 * width:
+                    cost += 5200
             if j < n:
                 cost += max(-230, phrase_cost(last, words[j]))
                 if last in ("i", "he", "she", "it", "we", "they", "and", "by", "or", "was", "had", "did"):
                     cost += 200
+            if i == 0 and len(tail) == 2 and not tail[1][2]:
+                middle_reach = tail[0][3] - ACTIVE_BEARINGS[tail[0][0][-1]][1]
+                last_reach = tail[1][3] - ACTIVE_BEARINGS[tail[1][0][-1]][1]
+                if 5 * last_reach > 2 * width:
+                    taper = 2 * middle_reach - reach - last_reach
+                    cost += taper * taper // 4
             rank = (previous[0] + 1, previous[1] + cost)
             if i not in best or rank < best[i][0]:
                 best[i] = (rank, [row] + tail)

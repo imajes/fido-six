@@ -1,4 +1,4 @@
-"""Check an extracted Fido Six #127 kit with the Python standard library."""
+"""Check an extracted Fido Six kit with the Python standard library."""
 
 from hashlib import sha256
 import json
@@ -117,7 +117,7 @@ def check(directory):
         raise ValueError("neighbor-specific r must use level 2 at 3C")
     if (source.get("fixed_bdf", {}).get("r_form") != "r\u00b73"
             or source["glyphs"]["r"]["rows"][2][2] != "2"):
-        raise ValueError("fixed BDF r must remain the selected #118 r\u00b73")
+        raise ValueError("fixed BDF r must use the level-2 dot at 3C")
 
     check_bdf(root / "fido-six-127-1bit.bdf", 1, source["glyphs"], ofl)
     check_bdf(root / "fido-six-127-2bit.bdf", 2, source["glyphs"], ofl)

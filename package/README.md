@@ -1,4 +1,4 @@
-# Fido Six #127
+# Fido Six
 
 Fido Six is a six-row bitmap font by imajes for 64 × 32 displays. Start with the Pixlet app to see proportional spacing, four levels of light and letters that move down when there’s room below. For a fixed bitmap font, choose one of the BDF files.
 
@@ -37,10 +37,10 @@ Suggestions are welcome. Send the suggestion in the conversation where you found
 
 ## What travels with the app
 
-The standalone app contains all 95 printable ASCII characters. Its default r uses the full 3C dot from r·2. Before b, h, k, l, m, p, t, u or w, it uses the softer 3C dot from r·3. In `rerun`, the first r is full and the second r is soft. The next-character rule falls back to the default r; it does not change descender placement.
+The standalone app contains all 95 printable ASCII characters. Its default r uses a full-brightness dot at 3C. Before b, h, k, l, m, p, t, u or w, it softens that dot to level 2. In `rerun`, the first r is full and the second r is soft. The next-character rule falls back to the default r; it does not change descender placement.
 
 The app fits complete words, adjusts letter and word spacing, then checks whether each g, j, p, q or y can move down without touching the line below. An unchanged six-row mask can therefore sit in two positions. Even a faint dot counts when checking for contact.
 
-The BDF files cannot select a glyph from its following character, so both carry the selected #118 r·3 fixed form: its 3C dot is level 2. The one-bit BDF turns every lit cell fully on. The two-bit BDF preserves four levels in readers that support two-bit coverage. BDF carries the fixed forms and advances. The Starlark example adds contextual r, placement, fitting and spacing rules. To use BDF with a named Pixlet font, the runtime would need to register the font.
+The BDF files cannot select a glyph from its following character, so both use the fixed softer-dot r, with 3C at level 2. The one-bit BDF turns every lit cell fully on. The two-bit BDF preserves four levels in readers that support two-bit coverage. BDF carries the fixed forms and advances. The Starlark example adds contextual r, placement, fitting and spacing rules. To use BDF with a named Pixlet font, the runtime would need to register the font.
 
 Tested with Tronbyt Pixlet v0.56.0 at 64 × 32. The current character set includes English letters, figures, punctuation and space. Replace unsupported characters before rendering. Start with the included sentence to verify the basic setup.

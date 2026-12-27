@@ -149,7 +149,7 @@
   "family": "Fido Six",
   "fixed_bdf": {
     "contextual_substitution": false,
-    "description": "selected #118 r with the softer arm at 3C level 2",
+    "description": "fixed r with a softer arm dot at 3C, level 2",
     "r_form": "r\u00b73"
   },
   "format": "fido-six-source/v3",

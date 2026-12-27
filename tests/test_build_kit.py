@@ -1,4 +1,4 @@
-"""Portable build and release checks for Fido Six #127."""
+"""Portable build and release checks for Fido Six."""
 
 from copy import deepcopy
 from hashlib import sha256
@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_kit
 
 
-RELEASE_SHA256 = "402b0c003992daf14479be63037e565fdb1ba494d9792b052164973ff7b14006"
+RELEASE_SHA256 = "b89eef4b3242eab10aedae03171f56575d7323479c93533bdc94f72ff3ead2cf"
 
 
 class BuildKitTest(unittest.TestCase):
@@ -43,6 +43,20 @@ class BuildKitTest(unittest.TestCase):
             source["contextual_forms"]["forms"]["r" + char]["rows"][2] == "3.2"
             for char in "bhklmptuw"
         ))
+
+    def test_visitor_descriptions_use_plain_form_names(self):
+        source = build_kit.load_source()
+        readme = (build_kit.PACKAGE / "README.md").read_text()
+        app = build_kit.render_star(source).decode()
+        self.assertTrue(readme.startswith("# Fido Six\n"))
+        for label in ("#127", "#118", "r\u00b72", "r\u00b73"):
+            self.assertNotIn(label, readme)
+        self.assertIn('"""Fido Six: a small editable stock-Pixlet example."""', app)
+        self.assertEqual(
+            source["fixed_bdf"]["description"],
+            "fixed r with a softer arm dot at 3C, level 2",
+        )
+        self.assertEqual(source["fixed_bdf"]["r_form"], "r\u00b73")
 
     def test_template_contains_code_once_and_data_as_tokens(self):
         template = build_kit.TEMPLATE.read_text()

@@ -74,7 +74,9 @@ export function wordPlan(
   }
   function wrap(words: string[], paint: Painter, phrase: (a: string, b: string) => number) {
     const n = words.length
-    const best: Array<{ lines: number; cost: number; rows: any[] }> = Array(n + 1)
+    type Row = NonNullable<ReturnType<typeof measure>>
+    const short = (row: Row) => 5 * row.reach <= 2 * width
+    const best: Array<{ lines: number; cost: number; rows: Row[] }> = Array(n + 1)
     best[n] = { lines: 0, cost: 0, rows: [] }
     for (let i = n - 1; i >= 0; i--) {
       for (let j = i + 1; j <= n; j++) {
@@ -85,7 +87,19 @@ export function wordPlan(
         const last = words[j - 1].toLowerCase()
         let cost =
           suffix.cost + r.cost + Math.floor((width - r.reach) ** 2 / (j === n ? 5 : /[.?!]$/.test(last) ? 2 : 1))
-        if (j === i + 1 && n > 1) cost += j === n ? 5200 : 1500
+        if (j === i + 1 && n > 1) {
+          if (j < n) cost += 1500
+          else if (short(r)) cost += 5200
+        }
+        // A substantial word can close a three-line note on its own. Favor a
+        // smooth taper by aiming the middle line halfway between the other two.
+        if (i === 0 && suffix.lines === 2) {
+          const [middle, end] = suffix.rows
+          if (!end.gaps.length && !short(end)) {
+            const midpoint = (r.reach + end.reach) / 2
+            cost += Math.floor((middle.reach - midpoint) ** 2)
+          }
+        }
         if (j < n) {
           cost += Math.max(-230, phrase(last, words[j]))
           if (/^(i|he|she|it|we|they|and|by|or|was|had|did)$/.test(last)) cost += 200

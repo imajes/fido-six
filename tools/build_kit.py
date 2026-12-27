@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the portable Fido Six #127 Pixlet kit from one editable JSON source."""
+"""Build the portable Fido Six Pixlet kit from one editable JSON source."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def load_source() -> dict:
     source = json.loads(SOURCE.read_text())
     expected_ascii = {chr(code) for code in range(32, 127)}
     if source.get("cut") != "127" or set(source.get("glyphs", {})) != expected_ascii:
-        raise ValueError("Canonical source must contain Fido Six #127 printable ASCII exactly")
+        raise ValueError("Canonical source must contain printable ASCII exactly")
     layout = source.get("layout", {})
     required_layout = {
         "pair_adjustments",
