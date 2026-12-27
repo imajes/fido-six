@@ -1,0 +1,43 @@
+{
+  "chapters": [
+    {
+      "id": "86",
+      "title": "The visitor",
+      "text": "When I opened the back door, a small dog ran inside. He shook off the rain and fell asleep on the rug. Our dog was still outside, waiting to be let in."
+    },
+    {
+      "id": "87",
+      "title": "First tracks",
+      "text": "It snowed all night. By dawn the road was gone. I found a line of tiny tracks across the front steps. They led from the bird feeder to a hole in my left boot."
+    },
+    {
+      "id": "88",
+      "title": "Lost property",
+      "text": "I left my book on the train this morning. A woman ran down the steps to give it back to me. Only then did I notice I had her umbrella."
+    },
+    {
+      "id": "89",
+      "title": "Sunday",
+      "text": "I heard the kettle click off in the kitchen. By the time I got there, the cat had taken my seat. I made some tea and sat on the floor."
+    }
+  ],
+  "messages": [
+    "I'll turn off the light in a minute.",
+    "Flight 109 lands at gate G9 at 20:08",
+    "I'll be home in ten minutes. Leave a light on for me.",
+    "I left my book on the train this morning.",
+    "Temp -0.1 F at 20:08",
+    "Wednesday morning will be warm.",
+    "The late train stops at Cedar and Lake",
+    "Your next meeting begins in 5 minutes",
+    "You left your umbrella here last night. I'll bring it to work tomorrow if it stops raining."
+  ],
+  "names": {
+    "I": "Fido Six",
+    "TT": "Tom Thumb"
+  },
+  "colors": {
+    "I": "#FFC88B",
+    "TT": "#87C5FF"
+  }
+}

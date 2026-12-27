@@ -13,6 +13,10 @@ Fido Six is a six-row bitmap typeface and renderer for people reading ordinary t
 - Choose the form of r from the following character, then check the space under g, j, p, q and y after fitting. A proposed move must preserve the outline and clear nearby ink and the panel edge. A static BDF cannot perform those substitutions.
 - Run `python3 -B tools/build_kit.py --check` and `python3 -B -m unittest discover -s tests`. Verify intentional rendering changes with stock Pixlet as well. Keep experimental shapes out of the checked release until reviewed.
 
+## Website
+
+The React app in `site/src` imports the canonical font tables. Follow the [site build notes](site/README.md). The public tester and reading room fit text independently for each face. Keep the film skippable, the three end links usable without replaying it and every comparison accessible with a keyboard. Check both tips in “rerun” and the faint dot on f. Preserve source credits and the CC0 comparison data.
+
 ## Publication
 
 Keep contributor-facing source independent of any individual device, credentials, review records or deployment configuration. Show the actual words, drawings and reasons for a proposed change. A local build gives no authority to change a display, operate a camera, publish, create a remote, push or merge.

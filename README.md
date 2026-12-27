@@ -8,6 +8,10 @@ I wanted to finish a sentence before it scrolled off my Tidbyt. Slowing the scro
 
 Take *wig*. In Tom Thumb, the *w* and *i* get four columns each. Fido Six gives the *i* two and spends one of the spare columns on the *w*. The whole word still comes out one column shorter.
 
+[![Film 128, How I made Fido Six. All I meant to do was slow the news down on my Tidbyt.](site/assets/fido-six-128.webp)](https://fido-six.imaj.es/)
+
+[Watch the 59-second film](https://fido-six.imaj.es/) · [Open the MP4](site/assets/fido-six-128.mp4)
+
 ## Put it on a display
 
 Open [the standalone Pixlet app](pixlet/fido-six-127.star) in Pixlet or add it to Tronbyt as a custom app. Set **Text** to a sentence of your own. For a longer message, **Screen** selects which page to read. The app has no network or account dependencies.
@@ -47,6 +51,10 @@ python3 -B -m unittest discover -s tests
 
 Edit [the source tables](font/fido-six-127.json) or [the Pixlet template](pixlet/fido-six-127.star.in), then run `python3 -B tools/build_kit.py --write` to regenerate the example, both BDFs and the ZIP. The tests pin the released archive as a reference.
 
+## Run the specimen
+
+The [React site](site/README.md) uses the same font data as the Pixlet app. It includes the live text comparison, a 95-character specimen and a reading room. Each face chooses its own line breaks and page turns.
+
 ## Suggest a change
 
 Open an issue or pull request. The most helpful example is an ordinary word or sentence, the character you misread and what you thought it said. For a specific dot, count rows 1–6 from the top and columns A–F from the left. The foot of *f* is at **5A**.
@@ -56,3 +64,5 @@ Open an issue or pull request. The most helpful example is an ordinary word or s
 - Font drawings, metrics and spacing data use the [SIL Open Font License 1.1](OFL.txt). **Fido Six** is a Reserved Font Name. Please give a modified font its own name unless you have written permission to keep this one.
 - Original renderer, tools and site code use the [MIT license](MIT.txt).
 - The comparison face is [Tom Thumb by Brian Swetland and Robey Pointer](https://robey.lag.net/2010/01/23/tiny-monospace-font.html), used under its [CC0 option](https://creativecommons.org/publicdomain/zero/1.0/).
+- Karla and DM Serif Display retain their [respective](site/assets/karla-OFL.txt) [licenses](site/assets/dm-serif-display-OFL.txt). The [shadcn components](site/src/ui/LICENSE.md) retain their MIT notice.
+- The film, poster and editorial text are separate from the code and font licenses. © 2026 imajes.

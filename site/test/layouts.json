@@ -1,0 +1,1380 @@
+{
+  "When I opened the back door, a small dog ran inside. He shook off the rain and fell asleep on the rug. Our dog was still outside, waiting to be let in.": {
+    "I": [
+      [
+        [
+          3,
+          "When I opened the",
+          [],
+          [
+            2,
+            1,
+            3
+          ],
+          63
+        ],
+        [
+          10,
+          "back door, a small",
+          [],
+          [
+            1,
+            2,
+            1
+          ],
+          63
+        ],
+        [
+          17,
+          "dog ran inside. He",
+          [],
+          [
+            3,
+            3,
+            3
+          ],
+          63
+        ],
+        [
+          24,
+          "shook off the rain",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          63
+        ]
+      ],
+      [
+        [
+          2,
+          "and fell asleep on",
+          [],
+          [
+            2,
+            1,
+            1
+          ],
+          61
+        ],
+        [
+          9,
+          "the rug. Our dog",
+          [],
+          [
+            3,
+            3,
+            3
+          ],
+          61
+        ],
+        [
+          16,
+          "was still outside,",
+          [],
+          [
+            2,
+            2
+          ],
+          61
+        ],
+        [
+          23,
+          "waiting to be let in.",
+          [],
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          65
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          0,
+          "When I opened the",
+          [],
+          [
+            1,
+            1,
+            3
+          ],
+          61
+        ],
+        [
+          7,
+          "back door, a small",
+          [],
+          [
+            2,
+            1,
+            2
+          ],
+          65
+        ],
+        [
+          13,
+          "dog ran inside.",
+          [],
+          [
+            3,
+            2
+          ],
+          57
+        ],
+        [
+          20,
+          "He shook off",
+          [],
+          [
+            2,
+            2
+          ],
+          44
+        ],
+        [
+          26,
+          "the rain and fell",
+          [],
+          [
+            3,
+            3,
+            3
+          ],
+          65
+        ]
+      ],
+      [
+        [
+          3,
+          "asleep on the rug.",
+          [],
+          [
+            1,
+            1,
+            1
+          ],
+          63
+        ],
+        [
+          10,
+          "Our dog was still",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          62
+        ],
+        [
+          17,
+          "outside, waiting",
+          [],
+          [
+            2
+          ],
+          62
+        ],
+        [
+          24,
+          "to be let in.",
+          [],
+          [
+            2,
+            2,
+            1
+          ],
+          45
+        ]
+      ]
+    ]
+  },
+  "It snowed all night. By dawn the road was gone. I found a line of tiny tracks across the front steps. They led from the bird feeder to a hole in my left boot.": {
+    "I": [
+      [
+        [
+          2,
+          "It snowed all night.",
+          [],
+          [
+            1,
+            2,
+            1
+          ],
+          65
+        ],
+        [
+          9,
+          "By dawn the road",
+          [],
+          [
+            3,
+            3,
+            3
+          ],
+          62
+        ],
+        [
+          16,
+          "was gone. I found",
+          [],
+          [
+            3,
+            2,
+            1
+          ],
+          62
+        ],
+        [
+          23,
+          "a line of tiny tracks",
+          [],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          65
+        ]
+      ],
+      [
+        [
+          0,
+          "across the front",
+          [],
+          [
+            3,
+            3
+          ],
+          60
+        ],
+        [
+          6,
+          "steps. They led",
+          [],
+          [
+            2,
+            2
+          ],
+          52
+        ],
+        [
+          13,
+          "from the bird",
+          [],
+          [
+            2,
+            2
+          ],
+          47
+        ],
+        [
+          19,
+          "feeder to a hole",
+          [],
+          [
+            3,
+            2,
+            2
+          ],
+          57
+        ],
+        [
+          25,
+          "in my left boot.",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          53
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          0,
+          "It snowed all",
+          [],
+          [
+            2,
+            2
+          ],
+          48
+        ],
+        [
+          6,
+          "night. By dawn",
+          [],
+          [
+            1,
+            2
+          ],
+          51
+        ],
+        [
+          13,
+          "the road was gone.",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          66
+        ],
+        [
+          20,
+          "I found a line",
+          [],
+          [
+            1,
+            2,
+            2
+          ],
+          49
+        ],
+        [
+          26,
+          "of tiny tracks",
+          [],
+          [
+            2,
+            2
+          ],
+          52
+        ]
+      ],
+      [
+        [
+          0,
+          "across the front",
+          [],
+          [
+            3,
+            3
+          ],
+          62
+        ],
+        [
+          6,
+          "steps. They led",
+          [],
+          [
+            2,
+            3
+          ],
+          57
+        ],
+        [
+          13,
+          "from the bird",
+          [],
+          [
+            2,
+            2
+          ],
+          48
+        ],
+        [
+          19,
+          "feeder to a hole",
+          [],
+          [
+            3,
+            2,
+            2
+          ],
+          59
+        ],
+        [
+          25,
+          "in my left boot.",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          58
+        ]
+      ]
+    ]
+  },
+  "I left my book on the train this morning. A woman ran down the steps to give it back to me. Only then did I notice I had her umbrella.": {
+    "I": [
+      [
+        [
+          2,
+          "I left my book",
+          [],
+          [
+            1,
+            2,
+            2
+          ],
+          49
+        ],
+        [
+          9,
+          "on the train this",
+          [],
+          [
+            3,
+            3,
+            3
+          ],
+          58
+        ],
+        [
+          16,
+          "morning. A woman",
+          [],
+          [
+            2,
+            2
+          ],
+          62
+        ],
+        [
+          23,
+          "ran down the steps",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          65
+        ]
+      ],
+      [
+        [
+          3,
+          "to give it back",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          48
+        ],
+        [
+          10,
+          "to me. Only then",
+          [],
+          [
+            3,
+            3,
+            3
+          ],
+          59
+        ],
+        [
+          17,
+          "did I notice I had",
+          [],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          55
+        ],
+        [
+          24,
+          "her umbrella.",
+          [],
+          [
+            2
+          ],
+          49
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          2,
+          "I left my book",
+          [],
+          [
+            1,
+            2,
+            2
+          ],
+          49
+        ],
+        [
+          9,
+          "on the train this",
+          [],
+          [
+            3,
+            3,
+            3
+          ],
+          65
+        ],
+        [
+          16,
+          "morning. A woman",
+          [],
+          [
+            1,
+            2
+          ],
+          59
+        ],
+        [
+          23,
+          "ran down the steps",
+          [],
+          [
+            2,
+            1,
+            2
+          ],
+          65
+        ]
+      ],
+      [
+        [
+          3,
+          "to give it back",
+          [],
+          [
+            3,
+            2,
+            3
+          ],
+          56
+        ],
+        [
+          10,
+          "to me. Only then",
+          [],
+          [
+            3,
+            2,
+            3
+          ],
+          60
+        ],
+        [
+          17,
+          "did I notice I had",
+          [],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          60
+        ],
+        [
+          24,
+          "her umbrella.",
+          [],
+          [
+            2
+          ],
+          50
+        ]
+      ]
+    ]
+  },
+  "I heard the kettle click off in the kitchen. By the time I got there, the cat had taken my seat. I made some tea and sat on the floor.": {
+    "I": [
+      [
+        [
+          2,
+          "I heard the kettle",
+          [],
+          [
+            1,
+            3,
+            3
+          ],
+          63
+        ],
+        [
+          9,
+          "click off in the",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          52
+        ],
+        [
+          16,
+          "kitchen. By the",
+          [],
+          [
+            2,
+            2
+          ],
+          51
+        ],
+        [
+          23,
+          "time I got there,",
+          [],
+          [
+            1,
+            1,
+            3
+          ],
+          57
+        ]
+      ],
+      [
+        [
+          3,
+          "the cat had taken",
+          [],
+          [
+            1,
+            1,
+            1
+          ],
+          56
+        ],
+        [
+          10,
+          "my seat. I made",
+          [],
+          [
+            3,
+            2,
+            2
+          ],
+          56
+        ],
+        [
+          17,
+          "some tea and sat",
+          [],
+          [
+            1,
+            1,
+            2
+          ],
+          56
+        ],
+        [
+          24,
+          "on the floor.",
+          [],
+          [
+            2,
+            2
+          ],
+          44
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          2,
+          "I heard the kettle",
+          [],
+          [
+            1,
+            2,
+            2
+          ],
+          65
+        ],
+        [
+          9,
+          "click off in",
+          [],
+          [
+            2,
+            1
+          ],
+          43
+        ],
+        [
+          16,
+          "the kitchen.",
+          [],
+          [
+            2
+          ],
+          46
+        ],
+        [
+          23,
+          "By the time I got",
+          [],
+          [
+            3,
+            3,
+            1,
+            1
+          ],
+          60
+        ]
+      ],
+      [
+        [
+          3,
+          "there, the cat",
+          [],
+          [
+            1,
+            2
+          ],
+          51
+        ],
+        [
+          10,
+          "had taken my seat.",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          66
+        ],
+        [
+          17,
+          "I made some tea and",
+          [],
+          [
+            1,
+            1,
+            1,
+            2
+          ],
+          65
+        ],
+        [
+          24,
+          "sat on the floor.",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          62
+        ]
+      ]
+    ]
+  },
+  "I'll turn off the light in a minute.": {
+    "I": [
+      [
+        [
+          9,
+          "I'll turn off the",
+          [],
+          [
+            3,
+            3,
+            3
+          ],
+          61
+        ],
+        [
+          16,
+          "light in a minute.",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          58
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          9,
+          "I'll turn off the",
+          [],
+          [
+            3,
+            3,
+            3
+          ],
+          65
+        ],
+        [
+          16,
+          "light in a minute.",
+          [],
+          [
+            1,
+            2,
+            2
+          ],
+          65
+        ]
+      ]
+    ]
+  },
+  "Flight 109 lands at gate G9 at 20:08": {
+    "I": [
+      [
+        [
+          9,
+          "Flight 109 lands",
+          [],
+          [
+            3,
+            3
+          ],
+          56
+        ],
+        [
+          16,
+          "at gate G9 at 20:08",
+          [],
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          64
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          9,
+          "Flight 109 lands",
+          [],
+          [
+            3,
+            3
+          ],
+          62
+        ],
+        [
+          16,
+          "at gate G9 at 20:08",
+          [],
+          [
+            1,
+            1,
+            1,
+            2
+          ],
+          65
+        ]
+      ]
+    ]
+  },
+  "I'll be home in ten minutes. Leave a light on for me.": {
+    "I": [
+      [
+        [
+          6,
+          "I'll be home in ten",
+          [],
+          [
+            2,
+            3,
+            2,
+            2
+          ],
+          65
+        ],
+        [
+          13,
+          "minutes. Leave",
+          [],
+          [
+            2
+          ],
+          52
+        ],
+        [
+          20,
+          "a light on for me.",
+          [],
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          60
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          6,
+          "I'll be home in ten",
+          [],
+          [
+            1,
+            2,
+            1,
+            1
+          ],
+          65
+        ],
+        [
+          13,
+          "minutes. Leave",
+          [],
+          [
+            2
+          ],
+          54
+        ],
+        [
+          20,
+          "a light on for me.",
+          [],
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          64
+        ]
+      ]
+    ]
+  },
+  "I left my book on the train this morning.": {
+    "I": [
+      [
+        [
+          6,
+          "I left my book",
+          [],
+          [
+            1,
+            2,
+            2
+          ],
+          49
+        ],
+        [
+          13,
+          "on the train",
+          [],
+          [
+            2,
+            2
+          ],
+          40
+        ],
+        [
+          20,
+          "this morning.",
+          [],
+          [
+            2
+          ],
+          45
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          6,
+          "I left my book",
+          [],
+          [
+            1,
+            2,
+            2
+          ],
+          49
+        ],
+        [
+          13,
+          "on the train",
+          [],
+          [
+            2,
+            2
+          ],
+          44
+        ],
+        [
+          20,
+          "this morning.",
+          [],
+          [
+            2
+          ],
+          50
+        ]
+      ]
+    ]
+  },
+  "Temp -0.1 F at 20:08": {
+    "I": [
+      [
+        [
+          13,
+          "Temp -0.1 F at 20:08",
+          [
+            1
+          ],
+          [
+            2,
+            1,
+            1,
+            2
+          ],
+          65
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          10,
+          "Temp -0.1 F",
+          [],
+          [
+            2,
+            1
+          ],
+          39
+        ],
+        [
+          17,
+          "at 20:08",
+          [],
+          [
+            2
+          ],
+          30
+        ]
+      ]
+    ]
+  },
+  "Wednesday morning will be warm.": {
+    "I": [
+      [
+        [
+          6,
+          "Wednesday",
+          [],
+          [],
+          38
+        ],
+        [
+          13,
+          "morning will",
+          [],
+          [
+            2
+          ],
+          43
+        ],
+        [
+          20,
+          "be warm.",
+          [],
+          [
+            2
+          ],
+          31
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          10,
+          "Wednesday morning",
+          [],
+          [
+            1
+          ],
+          65
+        ],
+        [
+          17,
+          "will be warm.",
+          [],
+          [
+            2,
+            2
+          ],
+          48
+        ]
+      ]
+    ]
+  },
+  "The late train stops at Cedar and Lake": {
+    "I": [
+      [
+        [
+          10,
+          "The late train stops",
+          [],
+          [
+            1,
+            1,
+            1
+          ],
+          65
+        ],
+        [
+          17,
+          "at Cedar and Lake",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          61
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          6,
+          "The late train",
+          [],
+          [
+            3,
+            3
+          ],
+          54
+        ],
+        [
+          13,
+          "stops at Cedar",
+          [],
+          [
+            3,
+            3
+          ],
+          54
+        ],
+        [
+          20,
+          "and Lake",
+          [],
+          [
+            2
+          ],
+          30
+        ]
+      ]
+    ]
+  },
+  "Your next meeting begins in 5 minutes": {
+    "I": [
+      [
+        [
+          9,
+          "Your next meeting",
+          [],
+          [
+            2,
+            3
+          ],
+          65
+        ],
+        [
+          16,
+          "begins in 5 minutes",
+          [],
+          [
+            2,
+            1,
+            2
+          ],
+          65
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          6,
+          "Your next",
+          [],
+          [
+            2
+          ],
+          34
+        ],
+        [
+          13,
+          "meeting begins",
+          [],
+          [
+            3
+          ],
+          55
+        ],
+        [
+          20,
+          "in 5 minutes",
+          [],
+          [
+            2,
+            2
+          ],
+          44
+        ]
+      ]
+    ]
+  },
+  "You left your umbrella here last night. I'll bring it to work tomorrow if it stops raining.": {
+    "I": [
+      [
+        [
+          0,
+          "You left your",
+          [],
+          [
+            2,
+            2
+          ],
+          48
+        ],
+        [
+          7,
+          "umbrella here last",
+          [],
+          [
+            1,
+            1
+          ],
+          65
+        ],
+        [
+          13,
+          "night. I'll bring it",
+          [],
+          [
+            3,
+            3,
+            3
+          ],
+          64
+        ],
+        [
+          20,
+          "to work tomorrow",
+          [],
+          [
+            3,
+            3
+          ],
+          64
+        ],
+        [
+          26,
+          "if it stops raining.",
+          [],
+          [
+            2,
+            2,
+            2
+          ],
+          62
+        ]
+      ]
+    ],
+    "TT": [
+      [
+        [
+          6,
+          "You left your",
+          [],
+          [
+            2,
+            2
+          ],
+          48
+        ],
+        [
+          13,
+          "umbrella here",
+          [],
+          [
+            2
+          ],
+          50
+        ],
+        [
+          20,
+          "last night.",
+          [],
+          [
+            2
+          ],
+          42
+        ]
+      ],
+      [
+        [
+          6,
+          "I'll bring it to",
+          [],
+          [
+            3,
+            2,
+            3
+          ],
+          60
+        ],
+        [
+          13,
+          "work tomorrow if",
+          [],
+          [
+            2,
+            2
+          ],
+          60
+        ],
+        [
+          20,
+          "it stops raining.",
+          [],
+          [
+            2,
+            2
+          ],
+          64
+        ]
+      ]
+    ]
+  }
+}

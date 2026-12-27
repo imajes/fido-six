@@ -1,0 +1,5 @@
+**
+!Containerfile
+!site/
+!site/dist/
+!site/dist/*

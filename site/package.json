@@ -1,0 +1,32 @@
+{
+  "name": "fido-six-specimen",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "tsc --noEmit && node test.mjs"
+  },
+  "dependencies": {
+    "@radix-ui/react-slider": "1.7.2",
+    "@radix-ui/react-slot": "1.5.5",
+    "@radix-ui/react-switch": "1.4.7",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

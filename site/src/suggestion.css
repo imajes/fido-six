@@ -1,0 +1,89 @@
+.suggestion {
+  margin-block: 20px;
+  border-block: 1px solid var(--line);
+  color: var(--copy);
+}
+.suggestion > summary {
+  padding: 12px 0;
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 650;
+}
+.suggestion > form {
+  padding: 2px 0 17px;
+}
+.suggestion > form > p:first-child {
+  max-width: 65ch;
+  margin-bottom: 14px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.suggestion-fields {
+  display: grid;
+  grid-template-columns: minmax(185px, 0.7fr) minmax(260px, 1.3fr);
+  gap: 12px;
+}
+.suggestion label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 550;
+}
+.suggestion-issue {
+  grid-column: 1 / -1;
+}
+.suggestion select,
+.suggestion input,
+.suggestion textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--field);
+  color: var(--ink);
+  padding: 9px 11px;
+  font: 450 16px/1.4 var(--sans);
+}
+.suggestion select {
+  cursor: pointer;
+}
+.suggestion textarea {
+  resize: vertical;
+}
+.suggestion-prompt {
+  margin-top: 12px;
+}
+.suggestion-prompt textarea {
+  font: 13px/1.4 var(--mono);
+  color: var(--copy);
+}
+.suggestion-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 15px;
+  margin-top: 10px;
+}
+.suggestion-actions button {
+  min-height: 38px;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background: var(--green);
+  color: var(--back);
+  padding: 7px 14px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.suggestion-actions button:disabled {
+  opacity: 0.45;
+}
+.suggestion-actions span,
+.suggestion [role="status"] {
+  color: var(--muted);
+  font-size: 14px;
+}
+.suggestion [role="status"] {
+  margin-top: 9px;
+}
