@@ -6,6 +6,8 @@ The homepage opens with the film and the first story in the Reading room. The [f
 
 The site is a static React app. The browser fits the text, chooses contextual forms and paints each panel locally. It needs no server API, credentials or device.
 
+The [Google Analytics tag](src/analytics.ts) runs only on `https://fido-six.imaj.es`. It uses GA4’s built-in page views, with advertising features disabled. Text entered in the tester stays in the browser. Local previews and copies hosted elsewhere skip the tag.
+
 ## Build
 
 Use Node.js 22 or newer with npm. From the root of this checkout, run the following commands.

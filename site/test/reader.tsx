@@ -14,6 +14,7 @@ import { appText, appCode, appCommand, bdfPositions, cliCommand, cliText, kitPag
 import { GateDetail } from "../src/gate-detail"
 import { readingNote } from "../src/reading-notes"
 import { messageHref, messageTitles, storyHref } from "../src/routes"
+import "./analytics"
 import "./film-playback"
 import "./word-spacing"
 import "./specimen"

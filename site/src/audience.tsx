@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
+import { startAnalytics } from "./analytics"
 import { Appearance, Wordmark } from "./elements"
 import { FilmIntro } from "./release-film"
 import { Tester } from "./release"
@@ -111,4 +112,7 @@ function App() {
   }, [route])
   return <ReaderRoom {...route} />
 }
-if (typeof document !== "undefined") createRoot(document.getElementById("root")!).render(<App />)
+if (typeof document !== "undefined") {
+  createRoot(document.getElementById("root")!).render(<App />)
+  startAnalytics(window)
+}
