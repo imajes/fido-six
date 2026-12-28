@@ -19,23 +19,29 @@ const video = Object.assign(new EventTarget(), {
     throw new DOMException("Autoplay blocked", "NotAllowedError")
   },
 })
-let fallbacks = 0
+const fallbacks: string[] = []
 function attempt() {
-  return startFilm(video as unknown as HTMLVideoElement, () => fallbacks++)
+  return startFilm(video as unknown as HTMLVideoElement, (reason) => fallbacks.push(reason))
 }
 const cancel = attempt()
 assert(video.muted)
 await Promise.resolve()
-assert.equal(fallbacks, 1)
+assert.deepEqual(fallbacks, ["blocked"])
 cancel()
 const dispose = attempt()
 dispose()
 await Promise.resolve()
-assert.equal(fallbacks, 1, "a stale play rejection must not replace a new view")
+assert.equal(fallbacks.length, 1, "a stale play rejection must not replace a new view")
 
 const cleanup = attempt()
 video.dispatchEvent(new Event("playing"))
 video.dispatchEvent(new Event("pause"))
 await Promise.resolve()
-assert.equal(fallbacks, 1, "a delayed rejection must not dismiss an intentional pause after playback starts")
+assert.equal(fallbacks.length, 1, "a delayed rejection must not dismiss an intentional pause after playback starts")
 cleanup()
+
+video.play = async () => { throw new DOMException("Decoder unavailable", "NotSupportedError") }
+const stop = attempt()
+await Promise.resolve()
+assert.deepEqual(fallbacks, ["blocked", "playback_error"])
+stop()

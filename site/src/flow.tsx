@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { track } from "./analytics"
 import { ArrowLeft, ArrowRight, ChevronDown, Columns2, Ruler, X } from "lucide-react"
 import { D, at, blank, intensity, run } from "./type"
 import { composeMessage } from "./message-layout"
@@ -260,7 +261,7 @@ export function comparisonWord(text: string, page = 0) {
   return undefined
 }
 
-export function Compare({ text, start = 0, graded = false, night = false, face = "I" }) {
+export function Compare({ text, sample, start = 0, graded = false, night = false, face = "I" }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const left = face,
     right = "TT"
@@ -268,6 +269,7 @@ export function Compare({ text, start = 0, graded = false, night = false, face =
     [show, reveal] = useState(false)
   const [opened, open] = useState(false)
   const [gaps, measure] = useState(false)
+  const [checkedGate, checkGate] = useState(false)
   const a = pagesFor(text, left),
     b = pagesFor(text, right)
   const last = Math.max(a.length, b.length) - 1
@@ -279,10 +281,15 @@ export function Compare({ text, start = 0, graded = false, night = false, face =
     checkGate(false)
     open(true)
     dialog.current?.showModal()
+    track.compare(sample)
+  }
+  const detail = (name: "gate" | "line_breaks" | "word_gaps", enabled: boolean) => {
+    if (enabled) track.compare(sample, name)
+    const update = { gate: checkGate, line_breaks: reveal, word_gaps: measure }
+    update[name](enabled)
   }
   const note = readingNote(text, page)
   const flight = text === D.messages[1]
-  const [checkedGate, checkGate] = useState(false)
   const detailWord = comparisonWord(text, page)
   const diff = a.flat().length - b.flat().length
   const turns = a.length - b.length
@@ -352,16 +359,16 @@ export function Compare({ text, start = 0, graded = false, night = false, face =
                   type="button"
                   className="gate-open"
                   aria-expanded={checkedGate}
-                  onClick={() => checkGate(!checkedGate)}
+                  onClick={() => detail("gate", !checkedGate)}
                 >
                   {checkedGate ? "Hide gate close-up" : "Check the gate"}
                 </button>
               )}
 
-              <button type="button" className="quiet-action" aria-expanded={show} onClick={() => reveal(!show)}>
+              <button type="button" className="quiet-action" aria-expanded={show} onClick={() => detail("line_breaks", !show)}>
                 {show ? "Hide details" : "Show line breaks"}
               </button>
-              {show && <Toggle label="Word gaps in pixels" checked={gaps} onChange={measure} />}
+              {show && <Toggle label="Word gaps in pixels" checked={gaps} onChange={(v) => detail("word_gaps", v)} />}
               {last > 0 && (
                 <div className="linked-turn">
                   <span aria-live="polite">
@@ -415,6 +422,7 @@ function getRuler() {
   return 189
 }
 function Scale({ width, change, fit, setFit, room }) {
+  const calibrated = useRef(false)
   const mm = Math.min(192, (room / width) * 50)
   return (
     <details className="ruler">
@@ -439,6 +447,10 @@ function Scale({ width, change, fit, setFit, room }) {
         max={410}
         step={1}
         value={[width]}
+        onValueCommit={() => {
+          if (!calibrated.current) track.calibrate()
+          calibrated.current = true
+        }}
         onValueChange={([v]) => {
           change(v)
           setFit(false)
@@ -474,8 +486,13 @@ export function Story({ index, go, leaf }) {
   const [fit, setFit] = useState(true)
   const room = useRef<HTMLDivElement>(null)
   const [space, setSpace] = useState(0)
+  const visited = useRef(new Set<number>())
+  useLayoutEffect(() => {
+    visited.current.clear()
+  }, [index])
   useLayoutEffect(() => {
     setReveal(false)
+    visited.current.add(page)
   }, [index, page])
   useEffect(() => {
     const e = room.current
@@ -493,6 +510,8 @@ export function Story({ index, go, leaf }) {
       go(stories[(stories.indexOf(index) + 1) % stories.length])
       return
     }
+    // A link straight to the last page is not a trip through the story.
+    if (j === n - 1 && !visited.current.has(j) && visited.current.size === n - 1) track.storyComplete(story.title)
     location.hash = storyHref(index) + "/" + (j + 1)
   }
 
@@ -506,7 +525,7 @@ export function Story({ index, go, leaf }) {
               Page {page + 1} of {n}
             </span>
           </div>
-          <Compare text={story.text} start={page} graded={graded} night={night} face={face} />
+          <Compare text={story.text} sample={story.title} start={page} graded={graded} night={night} face={face} />
           <div className="quiet-screen" ref={room}>
             <div style={{ width: fit ? "100%" : Math.round(ruler * 3.84), maxWidth: "100%" }}>
               <BookScreen text={story.text} page={page} face={face} graded={graded} show={reveal} night={night} />
@@ -562,8 +581,8 @@ export function Story({ index, go, leaf }) {
             ))}
           </nav>
           <div className="read-switch">
-            <Toggle label="Graded light" checked={graded} onChange={setGraded} />
-            <Toggle label="Night estimate" checked={night} onChange={setNight} />
+            <Toggle label="Graded light" control="graded_light" checked={graded} onChange={setGraded} />
+            <Toggle label="Night estimate" control="night_estimate" checked={night} onChange={setNight} />
           </div>
           {night && (
             <p className="night-brief">
@@ -601,9 +620,9 @@ export function Night({ leaf }) {
           brightness.
         </p>
       </div>
-      <Compare text={item.text} start={item.page - 1} graded={graded} night face={face} />
+      <Compare text={item.text} sample={item.name} start={item.page - 1} graded={graded} night face={face} />
       <div className="night-switch">
-        <Toggle label="Graded light" checked={graded} onChange={grade} />
+        <Toggle label="Graded light" control="graded_light" checked={graded} onChange={grade} />
       </div>
       <div className="pair-boards">
         {[false, true].map((night, i) => (
@@ -687,13 +706,20 @@ export function Messages({ index: i }: { index: number }) {
           <span>{messageTitles[i]}</span>
           <span>64 × 32</span>
         </div>
-        <Compare key={text} text={text} graded={graded} />
+        <Compare key={text} text={text} sample={messageTitles[i]} graded={graded} />
         <BookScreen text={text} graded={graded} show={show} />
         <div className="read-options">
-          <button type="button" aria-expanded={show} onClick={() => expose(!show)}>
+          <button
+            type="button"
+            aria-expanded={show}
+            onClick={() => {
+              if (flight && !show) track.compare(messageTitles[i], "gate")
+              expose(!show)
+            }}
+          >
             {show ? "Hide text" : flight ? "Check the gate" : "Show text"}
           </button>
-          <Toggle label="Graded light" checked={graded} onChange={grade} />
+          <Toggle label="Graded light" control="graded_light" checked={graded} onChange={grade} />
         </div>
         {show && (
           <>

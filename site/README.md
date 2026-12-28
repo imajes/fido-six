@@ -19,10 +19,21 @@ In the GA4 Events report, **Total users** counts distinct visitors for each even
 | `video_start` | The film actually starts playing. `play_method` distinguishes `autoplay`, `play` and `replay`. Resuming a paused film continues the same viewing. |
 | `video_progress` | Playback covers 10%, 25%, 50%, 75% or 90% of the film. Skipped footage contributes nothing. Each stretch counts once per viewing. |
 | `video_complete` · `video_skip` | Completion requires reaching the end with at least 95% played. Skip records the explicit Skip film button. |
+| `video_unavailable` | The film could not start or play. `reason` distinguishes blocked autoplay, a startup timeout and a playback error. |
 | `try_text` · `try_example` | The first nonblank edit and the first change to a supplied example count separately each time an editor opens. `tester` identifies `comparison` or `tronbyt`. |
+| `preview_success` · `preview_error` | After an edit settles for 600 ms, count the first successful Fido Six render and the first failure of each kind per editor visit. `reason` identifies unsupported characters, excess length or a word that will not fit. Empty fields and examples are excluded. |
+| `setup_view` | Opening the guide or changing its tab. `setup_method` is `app` (the default), `tronbyt`, `terminal` or `bdf`. |
+| `code_copy` · `suggestion_copy` · `copy_failed` | A successful clipboard write or a failed attempt. `copy_source` identifies the button. A manual copy after a failure is invisible to the site. Copying a suggestion does not submit it. |
+| `display_calibrate` | The first ruler adjustment in a reading session. The scale stays local. |
+| `comparison_open` · `comparison_detail` | Opening a comparison or revealing the gate, line breaks or word gaps. `sample_name` identifies the published example and `detail` identifies the control. |
+| `story_complete` | The reader turns to the final page after visiting the earlier pages of that story. A direct link to the last page does not count. |
+| `glyph_explore` · `contextual_forms_view` | Selecting another character in the specimen records its Unicode code point in `glyph`. Opening the contextual forms or jumping to a pair records a separate view. |
+| `glyph_experiment` · `render_option_change` | Changing the crossbar or foot in “little”, or switching graded light, night rendering, adaptive descenders or letter spacing. `control` and `state` identify the switch and its new setting. |
 | `page_view` | The initial load and moves between main sections. Reading another page of a story or selecting a letter stays in the same section. |
 
-Keep enhanced measurement enabled for file downloads and outbound clicks. Those events come from GA4. The site supplies the link IDs. For breakdowns by playback method, milestone or editor, register `play_method`, `video_percent` and `tester` as event-scoped custom dimensions in GA4.
+Keep enhanced measurement enabled for file downloads and outbound clicks. Those events come from GA4. The site supplies the link IDs. For more detailed reports, register the parameters you want to group by as [event-scoped custom dimensions](https://support.google.com/analytics/answer/14239696). Start with `play_method`, `video_percent`, `tester`, `setup_method`, `copy_source`, `sample_name` and `reason`.
+
+To see how often a trial leads to setup, compare visitors who reached `preview_success` with those who went on to `setup_view`, then `code_copy` or a kit download. The site cannot tell whether someone installed the font.
 
 ## Build
 

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Moon, Sun, Monitor, ChevronDown } from "lucide-react"
 import { Button } from "./ui/button"
 import { Switch } from "./ui/switch"
+import { track } from "./analytics"
 import { D, Grid, dark, inactive } from "./type"
 import profile from "./profile.json"
 
@@ -260,10 +261,21 @@ export function Arrows({ prev, next, what, disabledPrev = false, disabledNext = 
     </div>
   )
 }
-export function Toggle({ checked, onChange, label }) {
+type ToggleProps = {
+  checked: boolean
+  onChange: (checked: boolean) => void
+  label: string
+  control?: Parameters<typeof track.option>[0]
+}
+
+export function Toggle({ checked, onChange, label, control }: ToggleProps) {
+  const change = (value: boolean) => {
+    if (control) track.option(control, value)
+    onChange(value)
+  }
   return (
     <label className="toggle">
-      <Switch checked={checked} onCheckedChange={onChange} aria-label={label} />
+      <Switch checked={checked} onCheckedChange={change} aria-label={label} />
       {label}
     </label>
   )

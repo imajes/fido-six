@@ -11,7 +11,7 @@ import {
   Type,
 } from "lucide-react"
 import { DotWordmark } from "./elements"
-import { filmUsage } from "./analytics"
+import { filmUsage, track, type FilmFailure } from "./analytics"
 import { filmFinished, leavesFilm, startFilm } from "./film-playback"
 
 const film = "./fido-six-128.mp4"
@@ -131,6 +131,11 @@ export function FilmIntro({ firstVisit = true }: { firstVisit?: boolean }) {
     }
     setView(next)
   }
+  function unavailable(reason: FilmFailure, fallback: "ready" | "unavailable") {
+    if (closing.current) return
+    track.filmFailure(reason)
+    finish(fallback)
+  }
   useEffect(() => {
     if (view !== "film") {
       if (focusNext.current)
@@ -144,7 +149,10 @@ export function FilmIntro({ firstVisit = true }: { firstVisit?: boolean }) {
     replay.current = false
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
     if (explicit) video.focus({ preventScroll: true })
-    const cancelStart = startFilm(video, () => finish(explicit ? "unavailable" : "ready"))
+    const cancelStart = startFilm(video, (reason) => {
+      const failure = reason === "blocked" ? (explicit ? "playback_error" : "autoplay_blocked") : reason
+      unavailable(failure, explicit ? "unavailable" : "ready")
+    })
     const checkEnd = () => {
       if (filmFinished(video)) {
         measure.current(video, "complete")
@@ -226,7 +234,7 @@ export function FilmIntro({ firstVisit = true }: { firstVisit?: boolean }) {
               aria-describedby="film-description"
               onPlaying={(event) => measure.current(event.currentTarget, "playing")}
               onTimeUpdate={(event) => measure.current(event.currentTarget, "progress")}
-              onError={() => finish("unavailable")}
+              onError={() => unavailable("playback_error", "unavailable")}
             >
               <a href={film}>Open the film</a>
             </video>

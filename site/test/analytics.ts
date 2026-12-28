@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { filmUsage, startAnalytics, testerUsage } from "../src/analytics"
+import { filmUsage, startAnalytics, testerUsage, track } from "../src/analytics"
 
 const scripts: HTMLScriptElement[] = []
 function testBrowser(origin: string) {
@@ -54,10 +54,62 @@ for (const surface of ["comparison", "tronbyt"] as const) {
   use("try_text")
   use("try_example")
   use("try_example")
+  use("unsupported_character")
+  use("unsupported_character")
+  use("word_too_wide")
+  use("success")
+  use("success")
   assert.deepEqual(events.splice(0), [
     ["try_text", { tester: surface }],
     ["try_example", { tester: surface }],
+    ["preview_error", { tester: surface, reason: "unsupported_character" }],
+    ["preview_error", { tester: surface, reason: "word_too_wide" }],
+    ["preview_success", { tester: surface }],
   ])
+}
+
+// Exercise the actual event queue, without loading a network script.
+assert.equal(typeof window, "undefined")
+try {
+  globalThis.window = testBrowser("https://preview.example.org")
+  globalThis.window.gtag = () => assert.fail("preview emitted an event")
+  track.setup("app")
+  globalThis.window = browser
+  track.setup("terminal")
+  track.copy("terminal", true)
+  track.copy("integration", false)
+  track.copy("suggestion", true)
+  track.copy("suggestion", false)
+  track.compare("Flight")
+  track.compare("Flight", "gate")
+  track.calibrate()
+  track.storyComplete("Sunday")
+  track.glyph("r")
+  track.glyph("invalid")
+  track.context()
+  track.option("crossbar", false)
+  track.option("graded_light", true)
+  track.filmFailure("autoplay_blocked")
+  assert.deepEqual(browser.dataLayer!.slice(commands.length).map((args) => Array.from(args)), [
+    ["event", "setup_view", { setup_method: "terminal" }],
+    ["event", "code_copy", { copy_source: "terminal" }],
+    ["event", "copy_failed", { copy_source: "integration" }],
+    ["event", "suggestion_copy", { copy_source: "suggestion" }],
+    ["event", "copy_failed", { copy_source: "suggestion" }],
+    ["event", "comparison_open", { sample_name: "Flight" }],
+    ["event", "comparison_detail", { sample_name: "Flight", detail: "gate" }],
+    ["event", "display_calibrate", {}],
+    ["event", "story_complete", { sample_name: "Sunday" }],
+    ["event", "glyph_explore", { glyph: "U+0072" }],
+    ["event", "contextual_forms_view", {}],
+    ["event", "glyph_experiment", { control: "crossbar", state: "off" }],
+    ["event", "render_option_change", { control: "graded_light", state: "on" }],
+    ["event", "video_unavailable", { reason: "autoplay_blocked" }],
+  ])
+  browser.gtag = () => { throw Error("tag blocked") }
+  assert.doesNotThrow(() => track.copy("integration", true))
+} finally {
+  Reflect.deleteProperty(globalThis, "window")
 }
 
 function timeline(...ranges: [number, number][]) {

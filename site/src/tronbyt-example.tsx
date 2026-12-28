@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from "react"
-import { testerUsage } from "./analytics"
+import { useTesterActivity } from "./use-tester-activity"
 import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react"
 import { Matrix } from "./elements"
 import { composeMessage } from "./message-layout"
@@ -26,15 +26,16 @@ function preview(text: string) {
 }
 
 export function TronbytExample() {
-  const [trackUse] = useState(() => testerUsage("tronbyt"))
   const id = useId()
   const [text, setText] = useState(D.example)
   const [screen, setScreen] = useState(1)
   const result = useMemo(() => preview(text), [text])
+  const trackUse = useTesterActivity("tronbyt", text, !!result.error)
   const total = result.pages?.length ?? 0
   const change = (value: string, action?: "try_text" | "try_example") => {
-    if (action && value.trim() && value !== text) trackUse(action)
-    setText(value.replace(/[\r\n\t]+/g, " "))
+    const next = value.replace(/[\r\n\t]+/g, " ")
+    if (next !== text) trackUse(next.trim() ? action : undefined)
+    setText(next)
     setScreen(1)
   }
   const message = total > 1 ? result.pages[screen - 1].map((line) => line.text).join(" ") : text

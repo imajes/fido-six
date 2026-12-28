@@ -1,4 +1,5 @@
 import { useState, type KeyboardEvent } from "react"
+import { track } from "./analytics"
 import { D, type Face, type Mask } from "./type"
 import { ContextualSpecimen } from "./contextual-specimen"
 import { glyphNote } from "./glyph-notes-public"
@@ -91,6 +92,7 @@ function Drawing({ title, mask, code, other = false }: { title: string; mask: Ma
 
 function showContext(id: string) {
   const heading = document.getElementById(id)
+  if (heading) track.context()
   heading?.focus({ preventScroll: true })
   heading?.scrollIntoView({ block: "start" })
 }
@@ -107,6 +109,7 @@ export function specimenLetter(path: string) {
 export function ReaderSpecimen({ initial = "t" }: { initial?: string }) {
   const [selected, setSelected] = useState(initial)
   const select = (char: string) => {
+    if (char !== selected) track.glyph(char)
     setSelected(char)
     // Copying the address should bring a reader back to this drawing.
     // Arrowing across the grid must not fill the browser’s back stack.

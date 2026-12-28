@@ -1,4 +1,5 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { track, type CopySource } from "./analytics"
 import { Check, Copy, Download } from "lucide-react"
 import { D, rendered, white } from "./type"
 import { Matrix, Toggle } from "./elements"
@@ -8,10 +9,10 @@ import { Button } from "./ui/button"
 import { Suggestion } from "./suggestion"
 
 export const kitPages = [
-  ["#pixlet", "Use in your own app"],
-  ["#pixlet/tronbyt", "On Tronbyt"],
-  ["#pixlet/terminal", "In a terminal"],
-  ["#pixlet/bdf", "Using a BDF"],
+  ["#pixlet", "Use in your own app", "app"],
+  ["#pixlet/tronbyt", "On Tronbyt", "tronbyt"],
+  ["#pixlet/terminal", "In a terminal", "terminal"],
+  ["#pixlet/bdf", "Using a BDF", "bdf"],
 ] as const
 
 export const cliText = "Train to Uptown in 7 min"
@@ -31,14 +32,17 @@ export const appCode = [
   "    return render.Root(child = fido_text(message))",
 ].join("\n")
 
-function CopyBlock({ label, source }: { label: string; source: string }) {
+type CodeBlock = { label: string; source: string; kind: Exclude<CopySource, "suggestion"> }
+function CopyBlock({ label, source, kind }: CodeBlock) {
   const [status, setStatus] = useState("")
   const code = useRef<HTMLElement>(null)
   async function copy() {
     try {
       await navigator.clipboard.writeText(source)
+      track.copy(kind, true)
       setStatus("Copied")
     } catch {
+      track.copy(kind, false)
       const selection = window.getSelection()
       if (code.current && selection) {
         selection.selectAllChildren(code.current)
@@ -127,7 +131,7 @@ function AdvanceDemo() {
           ? "The two extra columns push the g two pixels farther away."
           : "Each bracket covers the width the font gives that letter. The numbers mark where to start drawing."}
       </figcaption>
-      <Toggle label="Add an extra column between letters" checked={extra} onChange={setExtra} />
+      <Toggle label="Add an extra column between letters" control="letter_spacing" checked={extra} onChange={setExtra} />
     </figure>
   )
 }
@@ -163,7 +167,7 @@ function Terminal() {
           </a>{" "}
           installed, open a terminal in the unzipped folder. This writes a 64 × 32 image called <code>train.webp</code>.
         </p>
-        <CopyBlock label="Terminal command" source={cliCommand} />
+        <CopyBlock label="Terminal command" kind="terminal" source={cliCommand} />
         <p>
           Replace the sentence inside the quotes. Leave the spaces in. If your message fills two screens, change{" "}
           <code>screen=1</code> to <code>screen=2</code> for the second one.
@@ -184,13 +188,14 @@ function AppExample() {
           Unzip the kit and copy <code>fido-six-127.star</code> to <code>next-train.star</code>. Keep the tables and
           helpers. Replace only the last function, <code>main</code>.
         </p>
-        <CopyBlock label="Pixlet example" source={appCode} />
+        <CopyBlock label="Pixlet example" kind="pixlet_example" source={appCode} />
         <p>
           <code>fido_text(message)</code> draws a full 64 × 32 display. Try a different stop and time with the command
           below.
         </p>
         <CopyBlock
           label="Run the edited app"
+          kind="run_example"
           source={appCommand.replace(" next-train.star", " \\\n  next-train.star")}
         />
       </div>
@@ -238,6 +243,9 @@ export function DownloadKit({ path = "#pixlet" }: { path?: string }) {
     kitPages.findIndex(([url]) => url === path),
   )
   const View = [AppExample, TronbytExample, Terminal, Bitmap][index]
+  useEffect(() => {
+    track.setup(kitPages[index][2])
+  }, [index])
   return (
     <section className="wrap download-guide" id="pixlet" aria-labelledby="kit-title">
       <header className="kit-head">
@@ -277,7 +285,7 @@ export function DownloadKit({ path = "#pixlet" }: { path?: string }) {
             Make sure your app loads <code>render.star</code> once. Pass your existing message to <code>fido_text</code>{" "}
             where you build the screen.
           </p>
-          <CopyBlock label="Inside your main function" source="return render.Root(child = fido_text(message))" />
+          <CopyBlock label="Inside your main function" kind="integration" source="return render.Root(child = fido_text(message))" />
           <p>
             Use an ordinary string of up to 200 printable ASCII characters. For the second screen of a longer message,
             use <code>fido_text(message, 2)</code>. The renderer fills the 64 × 32 panel.

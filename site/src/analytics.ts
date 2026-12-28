@@ -35,7 +35,11 @@ export function startAnalytics(browser: AnalyticsWindow) {
 function send(name: string, params: Record<string, string | number>) {
   if (typeof window === "undefined" || window.location.origin !== origin) return
   const browser: AnalyticsWindow = window
-  browser.gtag?.("event", name, params)
+  try {
+    browser.gtag?.("event", name, params)
+  } catch {
+    // A blocked or replaced tag must not interrupt the reader or its controls.
+  }
 }
 
 // Use only the navigation entry, never a raw URL fragment or a visitor's text.
@@ -46,12 +50,55 @@ export function trackSection(page: readonly [string, string] | undefined) {
   })
 }
 
+export type CopySource = "pixlet_example" | "run_example" | "terminal" | "integration" | "suggestion"
+export type PreviewOutcome = "success" | "unsupported_character" | "too_long" | "word_too_wide"
+export type FilmFailure = "autoplay_blocked" | "timeout" | "playback_error"
+type RenderOption = "graded_light" | "adaptive_descenders" | "night_estimate" | "letter_spacing"
+
+// Only published sample names and fixed control IDs belong in event parameters.
+export const track = {
+  setup(method: "app" | "tronbyt" | "terminal" | "bdf") {
+    send("setup_view", { setup_method: method })
+  },
+  copy(source: CopySource, copied: boolean) {
+    const success = source === "suggestion" ? "suggestion_copy" : "code_copy"
+    send(copied ? success : "copy_failed", { copy_source: source })
+  },
+  compare(sample: string, detail?: "gate" | "line_breaks" | "word_gaps") {
+    if (detail) send("comparison_detail", { sample_name: sample, detail })
+    else send("comparison_open", { sample_name: sample })
+  },
+  calibrate() {
+    send("display_calibrate", {})
+  },
+  storyComplete(story: string) {
+    send("story_complete", { sample_name: story })
+  },
+  glyph(char: string) {
+    if (!/^[ -~]$/.test(char)) return
+    const code = char.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")
+    send("glyph_explore", { glyph: "U+" + code })
+  },
+  context() {
+    send("contextual_forms_view", {})
+  },
+  option(control: RenderOption | "crossbar" | "turned_foot", enabled: boolean) {
+    const experiment = control === "crossbar" || control === "turned_foot"
+    send(experiment ? "glyph_experiment" : "render_option_change", { control, state: enabled ? "on" : "off" })
+  },
+  filmFailure(reason: FilmFailure) {
+    send("video_unavailable", { reason })
+  },
+}
+
 export function testerUsage(surface: "comparison" | "tronbyt", report = send) {
   const seen = new Set<string>()
-  return (action: "try_text" | "try_example") => {
+  return (action: "try_text" | "try_example" | PreviewOutcome) => {
     if (seen.has(action)) return
     seen.add(action)
-    report(action, { tester: surface })
+    if (action === "try_example" || action === "try_text") report(action, { tester: surface })
+    else if (action === "success") report("preview_success", { tester: surface })
+    else report("preview_error", { tester: surface, reason: action })
   }
 }
 

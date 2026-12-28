@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { startAnalytics, trackSection } from "./analytics"
+import { startAnalytics, track, trackSection } from "./analytics"
 import { Appearance, Wordmark } from "./elements"
 import { FilmIntro } from "./release-film"
 import { Tester } from "./release"
@@ -105,6 +105,7 @@ function App() {
   useLayoutEffect(() => {
     document.title = (page ? page[1] + " · " : "") + "Fido Six"
     if (route.path === "#specimen/context") {
+      track.context()
       const heading = document.getElementById("contextual-forms")
       heading?.focus({ preventScroll: true })
       heading?.scrollIntoView({ block: "start" })

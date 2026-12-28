@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react"
+import { track } from "./analytics"
 
 const asciiGlyphs = Array.from({ length: 95 }, (_, index) => String.fromCharCode(index + 32))
 
@@ -48,6 +49,7 @@ export function Suggestion({ glyph = "", example = "", cell = "" }) {
         copied = false
       }
     }
+    track.copy("suggestion", copied)
     if (copied) setStatus("Copied. Paste it in the conversation where you found Fido Six.")
     else {
       setStatus("Copy the selected text, then paste it in the conversation where you found Fido Six.")
@@ -124,7 +126,7 @@ export function Suggestion({ glyph = "", example = "", cell = "" }) {
           <button type="submit" disabled={!ready}>
             Copy suggestion
           </button>
-          <span>Nothing is sent from this page.</span>
+          <span>Copying saves the suggestion to your clipboard.</span>
         </div>
         {status && <p role="status">{status}</p>}
       </form>

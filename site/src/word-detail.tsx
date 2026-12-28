@@ -70,8 +70,8 @@ function Little() {
     <div className="little-demo">
       <WordPair word="little" changes={{ bar, foot }} />
       <div className="toggle-group">
-        <Toggle label="Crossbar" checked={bar} onChange={setBar} />
-        <Toggle label="Turned foot" checked={foot} onChange={setFoot} />
+        <Toggle label="Crossbar" control="crossbar" checked={bar} onChange={setBar} />
+        <Toggle label="Turned foot" control="turned_foot" checked={foot} onChange={setFoot} />
       </div>
       <p role="status">
         {bar && foot

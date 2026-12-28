@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react"
-import { testerUsage } from "./analytics"
+import { useTesterActivity } from "./use-tester-activity"
 import { D } from "./type"
 import { Panel } from "./panel"
 import { readingNote } from "./reading-notes"
@@ -39,14 +39,14 @@ const examples = [
 ]
 
 export function Tester() {
-  const [trackUse] = useState(() => testerUsage("comparison"))
   const [text, setText] = useState(examples[0][1])
   const [graded, setGraded] = useState(true)
   const [move, setMove] = useState(true)
   const [pages, setPages] = useState([0, 0])
   const [left, right] = useMemo(() => [composeMessage("I", text, move), composeMessage("TT", text)], [text, move])
+  const trackUse = useTesterActivity("comparison", text, !!left.error)
   const change = (value: string, action: "try_text" | "try_example") => {
-    if (value.trim() && value !== text) trackUse(action)
+    if (value !== text) trackUse(value.trim() ? action : undefined)
     setText(value)
     setPages([0, 0])
   }
@@ -113,8 +113,8 @@ export function Tester() {
               Read a short story
             </a>
             <div className="toggle-group">
-              <Toggle label="Adaptive descenders" checked={move} onChange={setMove} />
-              <Toggle label="Graded light" checked={graded} onChange={setGraded} />
+              <Toggle label="Adaptive descenders" control="adaptive_descenders" checked={move} onChange={setMove} />
+              <Toggle label="Graded light" control="graded_light" checked={graded} onChange={setGraded} />
             </div>
           </div>
           <details className="release-explain">
