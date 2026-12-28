@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { startAnalytics } from "../src/analytics"
+import { filmUsage, startAnalytics, testerUsage } from "../src/analytics"
 
 const scripts: HTMLScriptElement[] = []
 function testBrowser(origin: string) {
@@ -43,3 +43,58 @@ for (const directive of ["connect-src", "img-src"]) {
   const sources = policy.split("; ").find((rule) => rule.startsWith(directive + " "))!.split(" ")
   assert(sources.includes("https://*.google-analytics.com"))
 }
+
+const events: Array<[string, Record<string, string | number>]> = []
+const report = (name: string, params: Record<string, string | number>) => {
+  events.push([name, params])
+}
+for (const surface of ["comparison", "tronbyt"] as const) {
+  const use = testerUsage(surface, report)
+  use("try_text")
+  use("try_text")
+  use("try_example")
+  use("try_example")
+  assert.deepEqual(events.splice(0), [
+    ["try_text", { tester: surface }],
+    ["try_example", { tester: surface }],
+  ])
+}
+
+function timeline(...ranges: [number, number][]) {
+  return {
+    duration: 60,
+    played: {
+      length: ranges.length,
+      start: (i: number) => ranges[i][0],
+      end: (i: number) => ranges[i][1],
+    },
+  }
+}
+const summary = () => events.splice(0).map(([name, params]) => [name, params.play_method, params.video_percent])
+const autoplay = filmUsage("autoplay", report)
+autoplay(timeline(), "progress")
+assert.deepEqual(summary(), [])
+autoplay(timeline(), "playing")
+autoplay(timeline([0, 7]), "progress")
+autoplay(timeline([0, 7]), "playing")
+autoplay(timeline([0, 7], [55, 60]), "complete")
+assert.deepEqual(summary(), [
+  ["video_start", "autoplay", 0],
+  ["video_progress", "autoplay", 10],
+])
+const play = filmUsage("play", report)
+play(timeline(), "playing")
+play(timeline([0, 3]), "skip")
+play(timeline([0, 60]), "complete")
+assert.deepEqual(summary(), [["video_start", "play", 0], ["video_skip", "play", 5]])
+const replay = filmUsage("replay", report)
+replay(timeline(), "playing")
+replay(timeline([0, 31]), "progress")
+replay(timeline([0, 33]), "progress")
+replay(timeline([0, 59.97]), "complete")
+replay(timeline([0, 60]), "complete")
+assert.deepEqual(summary(), [
+  ["video_start", "replay", 0],
+  ...[10, 25, 50, 75, 90].map((percent) => ["video_progress", "replay", percent]),
+  ["video_complete", "replay", 100],
+])

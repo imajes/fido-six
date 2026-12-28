@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react"
+import { testerUsage } from "./analytics"
 import { D } from "./type"
 import { Panel } from "./panel"
 import { readingNote } from "./reading-notes"
@@ -38,12 +39,14 @@ const examples = [
 ]
 
 export function Tester() {
+  const [trackUse] = useState(() => testerUsage("comparison"))
   const [text, setText] = useState(examples[0][1])
   const [graded, setGraded] = useState(true)
   const [move, setMove] = useState(true)
   const [pages, setPages] = useState([0, 0])
   const [left, right] = useMemo(() => [composeMessage("I", text, move), composeMessage("TT", text)], [text, move])
-  const change = (value: string) => {
+  const change = (value: string, action: "try_text" | "try_example") => {
+    if (value.trim() && value !== text) trackUse(action)
     setText(value)
     setPages([0, 0])
   }
@@ -75,7 +78,7 @@ export function Tester() {
               maxLength={200}
               rows={2}
               autoComplete="off"
-              onChange={(event) => change(event.target.value)}
+              onChange={(event) => change(event.target.value, "try_text")}
               placeholder="Enter a message"
             />
           </div>
@@ -84,7 +87,7 @@ export function Tester() {
               items={examples.map(([label, message]) => [message, label])}
               label="Example messages"
               selected={text}
-              onSelect={change}
+              onSelect={(message: string) => change(message, "try_example")}
             />
             <span className="micro" id="text-help">
               Printable ASCII · Text stays in this browser

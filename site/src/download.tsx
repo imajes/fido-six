@@ -248,7 +248,7 @@ export function DownloadKit({ path = "#pixlet" }: { path?: string }) {
         </div>
         <div className="release-links">
           <Button asChild size="lg" className="release-download">
-            <a href="./fido-six.zip" download>
+            <a id="kit-guide" href="./fido-six.zip" download>
               <Download size={20} /> Download the Pixlet kit
             </a>
           </Button>

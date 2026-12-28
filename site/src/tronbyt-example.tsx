@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from "react"
+import { testerUsage } from "./analytics"
 import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react"
 import { Matrix } from "./elements"
 import { composeMessage } from "./message-layout"
@@ -25,12 +26,14 @@ function preview(text: string) {
 }
 
 export function TronbytExample() {
+  const [trackUse] = useState(() => testerUsage("tronbyt"))
   const id = useId()
   const [text, setText] = useState(D.example)
   const [screen, setScreen] = useState(1)
   const result = useMemo(() => preview(text), [text])
   const total = result.pages?.length ?? 0
-  const change = (value: string) => {
+  const change = (value: string, action?: "try_text" | "try_example") => {
+    if (action && value.trim() && value !== text) trackUse(action)
     setText(value.replace(/[\r\n\t]+/g, " "))
     setScreen(1)
   }
@@ -61,7 +64,7 @@ export function TronbytExample() {
             autoComplete="off"
             aria-invalid={!!result.error}
             aria-describedby={id + "-help " + id + "-count"}
-            onChange={(event) => change(event.target.value)}
+            onChange={(event) => change(event.target.value, "try_text")}
           />
           <div id={id + "-help"} className="tronbyt-help">
             {result.error ? (
@@ -72,7 +75,7 @@ export function TronbytExample() {
           </div>
         </div>
         <div className="tronbyt-actions">
-          <Button type="button" size="lg" variant="outline" onClick={() => change(D.chapters[3].text)}>
+          <Button type="button" size="lg" variant="outline" onClick={() => change(D.chapters[3].text, "try_example")}>
             Try a longer message
           </Button>
           <Button type="button" size="lg" variant="ghost" onClick={() => change(D.example)}>

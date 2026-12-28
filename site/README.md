@@ -6,7 +6,23 @@ The homepage opens with the film and the first story in the Reading room. The [f
 
 The site is a static React app. The browser fits the text, chooses contextual forms and paints each panel locally. It needs no server API, credentials or device.
 
-The [Google Analytics tag](src/analytics.ts) runs only on `https://fido-six.imaj.es`. It uses GA4’s built-in page views, with advertising features disabled. Text entered in the tester stays in the browser. Local previews and copies hosted elsewhere skip the tag.
+The [Google Analytics tag](src/analytics.ts) runs only on `https://fido-six.imaj.es`, with advertising features disabled. Text entered in the tester stays in the browser. Local previews and copies hosted elsewhere skip the tag.
+
+## Reading the analytics
+
+In the GA4 Events report, **Total users** counts distinct visitors for each event. **Event count** includes repeat actions. In an exploration, use **Link ID** to distinguish the two download links and the two repository links.
+
+| Event | What counts |
+| --- | --- |
+| `file_download` | A click on the ZIP after the film (`kit-film`) or in the guide (`kit-guide`). The browser decides whether to save the file. |
+| `click` | An outbound link. Filter to `github-header` and `github-footer` for this repository. |
+| `video_start` | The film actually starts playing. `play_method` distinguishes `autoplay`, `play` and `replay`. Resuming a paused film continues the same viewing. |
+| `video_progress` | Playback covers 10%, 25%, 50%, 75% or 90% of the film. Skipped footage contributes nothing. Each stretch counts once per viewing. |
+| `video_complete` · `video_skip` | Completion requires reaching the end with at least 95% played. Skip records the explicit Skip film button. |
+| `try_text` · `try_example` | The first nonblank edit and the first change to a supplied example count separately each time an editor opens. `tester` identifies `comparison` or `tronbyt`. |
+| `page_view` | The initial load and moves between main sections. Reading another page of a story or selecting a letter stays in the same section. |
+
+Keep enhanced measurement enabled for file downloads and outbound clicks. Those events come from GA4. The site supplies the link IDs. For breakdowns by playback method, milestone or editor, register `play_method`, `video_percent` and `tester` as event-scoped custom dimensions in GA4.
 
 ## Build
 

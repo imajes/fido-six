@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { startAnalytics } from "./analytics"
+import { startAnalytics, trackSection } from "./analytics"
 import { Appearance, Wordmark } from "./elements"
 import { FilmIntro } from "./release-film"
 import { Tester } from "./release"
@@ -71,7 +71,7 @@ export function ReaderRoom({ path, firstVisit = true }: { path: string; firstVis
               </a>
             ))}
           </nav>
-          <RepositoryLink />
+          <RepositoryLink position="header" />
           <Appearance />
         </div>
       </header>
@@ -86,7 +86,7 @@ export function ReaderRoom({ path, firstVisit = true }: { path: string; firstVis
       <footer>
         <div className="wrap colophon">
           <span>Fido Six · Drawn for 64 × 32 displays</span>
-          <RepositoryLink label="View on GitHub" />
+          <RepositoryLink position="footer" label="View on GitHub" />
           <a href="./notices.txt">Credits &amp; licenses</a>
         </div>
       </footer>
@@ -96,13 +96,13 @@ export function ReaderRoom({ path, firstVisit = true }: { path: string; firstVis
 
 function App() {
   const [route, set] = useState(() => ({ path: location.hash, firstVisit: true }))
+  const page = pageFor(route.path)
   useLayoutEffect(() => {
     const navigate = () => set({ path: location.hash, firstVisit: false })
     window.addEventListener("hashchange", navigate)
     return () => window.removeEventListener("hashchange", navigate)
   }, [])
   useLayoutEffect(() => {
-    const page = pageFor(route.path)
     document.title = (page ? page[1] + " · " : "") + "Fido Six"
     if (route.path === "#specimen/context") {
       const heading = document.getElementById("contextual-forms")
@@ -110,6 +110,10 @@ function App() {
       heading?.scrollIntoView({ block: "start" })
     } else window.scrollTo(0, 0)
   }, [route])
+  useLayoutEffect(() => {
+    // GA4's automatic history tracking ignores fragment-only navigation.
+    if (!route.firstVisit) trackSection(page)
+  }, [page])
   return <ReaderRoom {...route} />
 }
 if (typeof document !== "undefined") {

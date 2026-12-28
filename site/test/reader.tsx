@@ -41,6 +41,8 @@ assert.deepEqual(composeReading("TT", "Friday").pages[0][0].shifts, [])
 function checkRepositoryLinks(view: string) {
   const links = view.match(/<a [^>]*href="https:[/][/]github[.]com[/]imajes[^"]*"[^>]*>/g) ?? []
   assert.equal(links.length, 2)
+  assert(links[0].includes('id="github-header"'))
+  assert(links[1].includes('id="github-footer"'))
   for (const link of links) {
     assert(link.includes('href="https://github.com/imajes/fido-six"'))
     assert(link.includes('rel="noreferrer"'))
@@ -97,6 +99,7 @@ assert(back.includes("Replay film") && !back.includes("<video") && !back.include
 const nextActions = render(<FilmActions />)
 for (const target of ["#try", "./fido-six.zip", "#specimen"]) assert(nextActions.includes('href="' + target + '"'))
 assert(nextActions.includes("download=") && back.includes(nextActions))
+assert(nextActions.includes('id="kit-film" href="./fido-six.zip"'))
 
 const tester = visit("#try").replaceAll("&#x27;", "'")
 const jill = "The train is late. I'll call Jill at 11."
@@ -127,6 +130,7 @@ assert(kit.includes("Use in your own app") && kit.includes("Already have a Pixle
 assert(kit.includes('class="wrap download-guide"') && !kit.includes('class="wrap kit"'))
 assert(!kit.includes("five lines from your own app"))
 assert(kit.includes('href="./fido-six.zip" download=') && kit.includes("OFL 1.1") && kit.includes("MIT"))
+assert(kit.includes('id="kit-guide" href="./fido-six.zip"'))
 assert(kit.includes("Suggest a change") && kit.includes('aria-label="' + appText + '"'))
 assert(kit.includes("Type one space between words") && kit.includes("def main(config):"))
 assert(kit.includes("return render.Root(child = fido_text(message))") && kit.includes("Copy Pixlet example"))

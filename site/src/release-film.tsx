@@ -11,6 +11,7 @@ import {
   Type,
 } from "lucide-react"
 import { DotWordmark } from "./elements"
+import { filmUsage } from "./analytics"
 import { filmFinished, leavesFilm, startFilm } from "./film-playback"
 
 const film = "./fido-six-128.mp4"
@@ -46,7 +47,7 @@ export function FilmActions() {
         </span>
         <ArrowDownRight aria-hidden="true" />
       </a>
-      <a href="./fido-six.zip" download>
+      <a id="kit-film" href="./fido-six.zip" download>
         <Download aria-hidden="true" />
         <span>
           <b>Download the font</b>
@@ -74,6 +75,7 @@ export function FilmIntro({ firstVisit = true }: { firstVisit?: boolean }) {
   const controls = useRef<HTMLElement>(null)
   const focusNext = useRef(false)
   const replay = useRef(false)
+  const measure = useRef(filmUsage("autoplay"))
   const reveal = useRef(false)
   const closing = useRef(false)
 
@@ -144,7 +146,10 @@ export function FilmIntro({ firstVisit = true }: { firstVisit?: boolean }) {
     if (explicit) video.focus({ preventScroll: true })
     const cancelStart = startFilm(video, () => finish(explicit ? "unavailable" : "ready"))
     const checkEnd = () => {
-      if (filmFinished(video)) finish("links")
+      if (filmFinished(video)) {
+        measure.current(video, "complete")
+        finish("links")
+      }
     }
     const onAnchor = () => {
       if (leavesFilm(window.location.hash)) finish("links", true)
@@ -165,7 +170,7 @@ export function FilmIntro({ firstVisit = true }: { firstVisit?: boolean }) {
               finish("links", true)
           })
     observer?.observe(video)
-    const checkpoints = ["timeupdate", "pause", "seeked", "webkitendfullscreen"]
+    const checkpoints = ["ended", "timeupdate", "pause", "seeked", "webkitendfullscreen"]
     for (const event of checkpoints) video.addEventListener(event, checkEnd)
     document.addEventListener("fullscreenchange", checkEnd)
     document.addEventListener("visibilitychange", checkEnd)
@@ -219,7 +224,8 @@ export function FilmIntro({ firstVisit = true }: { firstVisit?: boolean }) {
               tabIndex={0}
               aria-label="How I made Fido Six, a silent film with on-screen text"
               aria-describedby="film-description"
-              onEnded={() => finish("links")}
+              onPlaying={(event) => measure.current(event.currentTarget, "playing")}
+              onTimeUpdate={(event) => measure.current(event.currentTarget, "progress")}
               onError={() => finish("unavailable")}
             >
               <a href={film}>Open the film</a>
@@ -265,6 +271,7 @@ export function FilmIntro({ firstVisit = true }: { firstVisit?: boolean }) {
                 type="button"
                 onClick={() => {
                   reveal.current = true
+                  if (player.current) measure.current(player.current, "skip")
                   player.current?.pause()
                   finish("links")
                 }}
@@ -278,6 +285,7 @@ export function FilmIntro({ firstVisit = true }: { firstVisit?: boolean }) {
               onClick={() => {
                 closing.current = false
                 replay.current = true
+                measure.current = filmUsage(view === "links" ? "replay" : "play")
                 changeSize(true)
                 setView("film")
               }}

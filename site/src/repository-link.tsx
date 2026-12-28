@@ -1,9 +1,10 @@
 // GitHub's mark-github-16 from Primer Octicons. See octicons-LICENSE.txt.
 export const repository = "https://github.com/imajes/fido-six"
 
-export function RepositoryLink({ label = "GitHub" }: { label?: string }) {
+export function RepositoryLink({ position, label = "GitHub" }: { position: "header" | "footer"; label?: string }) {
   return (
     <a
+      id={"github-" + position}
       className="repository-link"
       href={repository}
       rel="noreferrer"
